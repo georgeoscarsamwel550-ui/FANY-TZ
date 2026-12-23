@@ -11,11 +11,12 @@ h1{text-align:center;color:#facc15}
 .balance{background:#facc15;color:#111;padding:15px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold}
 input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
 button{background:#22c55e;color:white;font-weight:bold}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.menu button{background:#334155}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:15px 0}
+.menu button{background:#334155;font-size:14px;padding:12px 4px}
 #jina{color:#facc15;min-height:22px;font-weight:bold}
 .hidden{display:none}
 .history{font-size:14px;background:#0f172a;padding:12px;border-radius:10px}
+.token{background:#14532d;padding:15px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -24,8 +25,9 @@ button{background:#22c55e;color:white;font-weight:bold}
 <div class="balance">Salio: Tsh <span id="salio">25000</span></div>
 
 <div class="menu">
-<button onclick="onyesha('tuma')">💸 Tuma Pesa</button>
-<button onclick="onyesha('bando')">📱 Nunua Bando</button>
+<button onclick="onyesha('tuma')">💸 Tuma</button>
+<button onclick="onyesha('bando')">📱 Bando</button>
+<button onclick="onyesha('luku')">💡 LUKU</button>
 </div>
 
 <div id="tuma">
@@ -38,10 +40,8 @@ button{background:#22c55e;color:white;font-weight:bold}
 
 <div id="bando" class="hidden">
 <h3>Nunua Bando</h3>
-<select id="mtandao">
-<option>Vodacom</option><option>Tigo</option><option>Airtel</option><option>Halotel</option>
-</select>
-<input id="nambaBando" placeholder="Namba ya simu, mfano 0712345678">
+<select id="mtandao"><option>Vodacom</option><option>Tigo</option><option>Airtel</option><option>Halotel</option></select>
+<input id="nambaBando" placeholder="Namba ya simu">
 <select id="kifurushi">
 <option value="500">500MB - Tsh 500 - Siku 1</option>
 <option value="1000">1GB - Tsh 1,000 - Siku 1</option>
@@ -52,63 +52,77 @@ button{background:#22c55e;color:white;font-weight:bold}
 <button onclick="nunuaBando()">Nunua Bando</button>
 </div>
 
+<div id="luku" class="hidden">
+<h3>Lipa LUKU - Umeme</h3>
+<input id="mita" placeholder="Namba ya mita, mfano 12345678901" oninput="tafutaMita()">
+<div id="jinaMita" style="color:#facc15;font-weight:bold;min-height:22px"></div>
+<input id="kiasiLuku" type="number" placeholder="Kiasi, mfano 5000">
+<button onclick="lipaLuku()">Lipa LUKU</button>
+<div id="tokenBox"></div>
+</div>
+
 <h3>Historia</h3>
 <div class="history" id="historia">Hakuna muamala bado</div>
 </div>
 
 <script>
-let salio = Number(localStorage.getItem('salio')) || 25000;
-let majina = JSON.parse(localStorage.getItem('majina') || '{}');
-Object.assign(majina, {
-"0712345678":"JUMA MWAKALINGA",
-"0755123456":"MARY JOHN",
-"0788123456":"GEORGE OSCAR"
-});
-let historia = JSON.parse(localStorage.getItem('historia') || '[]');
-
+let salio=Number(localStorage.getItem('salio'))||25000;
+let majina=JSON.parse(localStorage.getItem('majina')||'{}');
+Object.assign(majina,{"0712345678":"JUMA MWAKALINGA","0755123456":"MARY JOHN","0788123456":"GEORGE OSCAR"});
+let mitaMajina={"12345678901":"GEORGE OSCAR - MBEYA","98765432109":"MARY JOHN - MBEYA"};
+let historia=JSON.parse(localStorage.getItem('historia')||'[]');
 function sasisha(){
-document.getElementById('salio').innerText = salio.toLocaleString();
-document.getElementById('historia').innerHTML = historia.length ? historia.join('<br><br>') : 'Hakuna muamala bado';
-localStorage.setItem('salio', salio);
-localStorage.setItem('historia', JSON.stringify(historia));
-localStorage.setItem('majina', JSON.stringify(majina));
+document.getElementById('salio').innerText=salio.toLocaleString();
+document.getElementById('historia').innerHTML=historia.length?historia.join('<br><br>'):'Hakuna muamala bado';
+localStorage.setItem('salio',salio);
+localStorage.setItem('historia',JSON.stringify(historia));
+localStorage.setItem('majina',JSON.stringify(majina));
 }
 function onyesha(id){
-document.getElementById('tuma').classList.add('hidden');
-document.getElementById('bando').classList.add('hidden');
+['tuma','bando','luku'].forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');
 }
 function tafutaJina(){
-let n = document.getElementById('namba').value.trim();
-document.getElementById('jina').innerText = majina[n] ? '✅ ' + majina[n] : (n.length>=10 ? '⚠️ Namba haijasajiliwa' : '');
+let n=document.getElementById('namba').value.trim();
+document.getElementById('jina').innerText=majina[n]?'✅ '+majina[n]:(n.length>=10?'⚠️ Namba haijasajiliwa':'');
+}
+function tafutaMita(){
+let m=document.getElementById('mita').value.trim();
+document.getElementById('jinaMita').innerText=mitaMajina[m]?'✅ '+mitaMajina[m]:(m.length>=11?'⚠️ Mita haijasajiliwa':'');
 }
 function tumaPesa(){
-let n = document.getElementById('namba').value.trim();
-let k = Number(document.getElementById('kiasi').value);
-if(n.length<10 || k<=0) return alert('Weka namba na kiasi sahihi');
-if(k>salio) return alert('Salio halitoshi');
-if(!majina[n]){
-let j = prompt('Namba hii haijasajiliwa. Andika jina la mpokeaji:');
-if(!j) return;
-majina[n]=j.toUpperCase();
-}
-salio -= k;
-historia.unshift('💸 Umetuma Tsh '+k.toLocaleString()+' kwenda '+majina[n]+' ('+n+')');
-sasisha(); tafutaJina();
-alert('Umefanikiwa kutuma Tsh '+k.toLocaleString()+' kwenda '+majina[n]);
+let n=document.getElementById('namba').value.trim();
+let k=Number(document.getElementById('kiasi').value);
+if(n.length<10||k<=0)return alert('Weka namba na kiasi sahihi');
+if(k>salio)return alert('Salio halitoshi');
+if(!majina[n]){let j=prompt('Andika jina la mpokeaji:');if(!j)return;majina[n]=j.toUpperCase();}
+salio-=k;historia.unshift('💸 Umetuma Tsh '+k.toLocaleString()+' kwenda '+majina[n]+' ('+n+')');
+sasisha();alert('Umefanikiwa kutuma Tsh '+k.toLocaleString()+' kwenda '+majina[n]);
 }
 function nunuaBando(){
-let mt = document.getElementById('mtandao').value;
-let n = document.getElementById('nambaBando').value.trim();
-let chaguo = document.getElementById('kifurushi');
-let bei = Number(chaguo.value);
-let jinaKifurushi = chaguo.options[chaguo.selectedIndex].text;
-if(n.length<10) return alert('Weka namba sahihi ya simu');
-if(bei>salio) return alert('Salio halitoshi');
-salio -= bei;
-historia.unshift('📱 Bando '+mt+': '+jinaKifurushi+' kwenda '+n);
+let mt=document.getElementById('mtandao').value;
+let n=document.getElementById('nambaBando').value.trim();
+let c=document.getElementById('kifurushi');let bei=Number(c.value);
+let kif=c.options[c.selectedIndex].text;
+if(n.length<10)return alert('Weka namba sahihi');
+if(bei>salio)return alert('Salio halitoshi');
+salio-=bei;historia.unshift('📱 Bando '+mt+': '+kif+' kwenda '+n);
+sasisha();alert('Umefanikiwa kununua bando la '+mt+'\n'+kif);
+}
+function lipaLuku(){
+let m=document.getElementById('mita').value.trim();
+let k=Number(document.getElementById('kiasiLuku').value);
+if(m.length<11||k<=0)return alert('Weka namba ya mita na kiasi sahihi');
+if(k>salio)return alert('Salio halitoshi');
+let jina=mitaMajina[m]||'Mteja wa LUKU';
+let uniti=(k/350).toFixed(1);
+let token='';
+for(let i=0;i<5;i++){token+=Math.floor(1000+Math.random()*9000)+(i<4?'-':'');}
+salio-=k;
+historia.unshift('💡 LUKU Tsh '+k.toLocaleString()+' - '+jina+'<br>Mita: '+m+'<br>Token: '+token+'<br>Unit: '+uniti+' kWh');
 sasisha();
-alert('Umefanikiwa kununua bando la '+mt+'\n'+jinaKifurushi+'\nKwenda: '+n);
+document.getElementById('tokenBox').innerHTML='<div class="token">TOKEN<br>'+token+'<br><span style="font-size:15px">'+uniti+' kWh - '+jina+'</span></div>';
+alert('Umefanikiwa kulipa LUKU\nToken: '+token);
 }
 sasisha();
 </script>
