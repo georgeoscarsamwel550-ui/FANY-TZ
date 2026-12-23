@@ -12,10 +12,12 @@ button{width:95%;padding:14px;margin:8px 0;border:none;border-radius:10px;font-s
 .green{background:#22c55e;color:white}
 .red{background:#ef4444;color:white}
 .blue{background:#3b82f6;color:white}
+.orange{background:#f97316;color:white}
 #dashboard{display:none}
 .balance{font-size:32px;font-weight:bold;color:#22c55e;margin:15px 0}
 .history{text-align:left;margin-top:20px}
 .item{background:#0f172a;padding:12px;border-radius:10px;margin:8px 0;font-size:14px}
+hr{border:1px solid #334155;margin:25px 0}
 </style>
 </head>
 <body>
@@ -36,6 +38,12 @@ button{width:95%;padding:14px;margin:8px 0;border:none;border-radius:10px;font-s
 <input id="amount" type="number" placeholder="Andika kiasi, mfano 10000">
 <button class="green" onclick="deposit()">➕ Weka Pesa</button>
 <button class="red" onclick="withdraw()">➖ Toa Pesa</button>
+
+<hr>
+<h3>📤 Tuma Pesa</h3>
+<input id="receiver" placeholder="Namba ya mpokeaji, mfano 0712345678">
+<input id="sendAmount" type="number" placeholder="Kiasi cha kutuma">
+<button class="orange" onclick="sendMoney()">📤 Tuma Pesa</button>
 
 <div class="history">
 <h3>📜 Historia ya Miamala</h3>
@@ -84,6 +92,20 @@ function withdraw(){
   history.unshift("➖ Umetoa Tsh " + amt.toLocaleString() + " - " + new Date().toLocaleString());
   document.getElementById("amount").value = "";
   save();
+}
+function sendMoney(){
+  let receiver = document.getElementById("receiver").value.trim();
+  let amt = Number(document.getElementById("sendAmount").value);
+  if(receiver.length < 10) return alert("Andika namba sahihi ya mpokeaji");
+  if(amt <= 0) return alert("Andika kiasi sahihi");
+  if(amt > balance) return alert("Salio halitoshi!");
+  if(!confirm("Tuma Tsh " + amt.toLocaleString() + " kwa " + receiver + "?")) return;
+  balance -= amt;
+  history.unshift("📤 Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiver + " - " + new Date().toLocaleString());
+  document.getElementById("receiver").value = "";
+  document.getElementById("sendAmount").value = "";
+  save();
+  alert("Umetuma kwa mafanikio ✅");
 }
 function clearAll(){
   if(confirm("Una uhakika unataka kufuta yote?")){
