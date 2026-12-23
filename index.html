@@ -3,167 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GEORGE APP - FANY TZ</title>
+<title>FANY TZ</title>
 <style>
-body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;text-align:center}
-.box{background:#1e293b;margin:40px 20px;padding:25px;border-radius:15px}
-input{width:90%;padding:14px;margin:10px 0;border-radius:10px;border:none;font-size:16px}
-button{width:95%;padding:14px;margin:8px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.green{background:#22c55e;color:white}
-.red{background:#ef4444;color:white}
-.blue{background:#3b82f6;color:white}
-.orange{background:#f97316;color:white}
-#dashboard{display:none}
-.balance{font-size:32px;font-weight:bold;color:#22c55e;margin:15px 0}
-.history{text-align:left;margin-top:20px}
-.item{background:#0f172a;padding:12px;border-radius:10px;margin:8px 0;font-size:14px}
-hr{border:1px solid #334155;margin:25px 0}
-#receiverInfo{font-weight:bold;color:#facc15;min-height:24px;margin:5px 0}
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:16px;max-width:420px;margin:auto}
+h1{text-align:center;color:#facc15}
+.balance{background:#facc15;color:#111;padding:15px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold}
+input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
+button{background:#22c55e;color:white;font-weight:bold}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.menu button{background:#334155}
+#jina{color:#facc15;min-height:22px;font-weight:bold}
+.hidden{display:none}
+.history{font-size:14px;background:#0f172a;padding:12px;border-radius:10px}
 </style>
 </head>
 <body>
+<div class="card">
+<h1>FANY TZ</h1>
+<div class="balance">Salio: Tsh <span id="salio">25000</span></div>
 
-<div class="box" id="loginBox">
-<h1>💰 GEORGE APP</h1>
-<p>FANY TZ - Karibu</p>
-<input id="name" placeholder="Jina lako">
-<input id="phone" placeholder="Namba ya simu">
-<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Weka PIN ya majaribio, mfano 1234">
-<button class="blue" onclick="login()">Ingia</button>
+<div class="menu">
+<button onclick="onyesha('tuma')">💸 Tuma Pesa</button>
+<button onclick="onyesha('bando')">📱 Nunua Bando</button>
 </div>
 
-<div class="box" id="dashboard">
-<h2 id="welcome">Karibu</h2>
-<p>Salio lako</p>
-<div class="balance" id="balance">Tsh 0</div>
-
-<input id="amount" type="number" placeholder="Andika kiasi, mfano 10000">
-<button class="green" onclick="deposit()">➕ Weka Pesa</button>
-<button class="red" onclick="withdraw()">➖ Toa Pesa</button>
-
-<hr>
-<h3>📤 Tuma Pesa</h3>
-<input id="receiver" placeholder="Namba ya mpokeaji, mfano 0712345678" oninput="findReceiver()">
-<div id="receiverInfo"></div>
-<input id="sendAmount" type="number" placeholder="Kiasi cha kutuma">
-<button class="orange" onclick="sendMoney()">📤 Tuma Pesa</button>
-
-<div class="history">
-<h3>📜 Historia ya Miamala</h3>
-<div id="historyList"></div>
-<button class="blue" onclick="clearAll()">Futa Historia na Salio</button>
+<div id="tuma">
+<h3>Tuma Pesa</h3>
+<input id="namba" placeholder="Namba ya mpokeaji, mfano 0712345678" oninput="tafutaJina()">
+<div id="jina"></div>
+<input id="kiasi" type="number" placeholder="Kiasi, mfano 5000">
+<button onclick="tumaPesa()">Tuma Pesa</button>
 </div>
+
+<div id="bando" class="hidden">
+<h3>Nunua Bando</h3>
+<select id="mtandao">
+<option>Vodacom</option><option>Tigo</option><option>Airtel</option><option>Halotel</option>
+</select>
+<input id="nambaBando" placeholder="Namba ya simu, mfano 0712345678">
+<select id="kifurushi">
+<option value="500">500MB - Tsh 500 - Siku 1</option>
+<option value="1000">1GB - Tsh 1,000 - Siku 1</option>
+<option value="2000">2.5GB - Tsh 2,000 - Siku 7</option>
+<option value="5000">7GB - Tsh 5,000 - Siku 7</option>
+<option value="10000">15GB - Tsh 10,000 - Siku 30</option>
+</select>
+<button onclick="nunuaBando()">Nunua Bando</button>
+</div>
+
+<h3>Historia</h3>
+<div class="history" id="historia">Hakuna muamala bado</div>
 </div>
 
 <script>
-let balance = Number(localStorage.getItem("balance")) || 0;
-let history = JSON.parse(localStorage.getItem("history")) || [];
-let userPin = "";
-let receiverName = "";
+let salio = Number(localStorage.getItem('salio')) || 25000;
+let majina = JSON.parse(localStorage.getItem('majina') || '{}');
+Object.assign(majina, {
+"0712345678":"JUMA MWAKALINGA",
+"0755123456":"MARY JOHN",
+"0788123456":"GEORGE OSCAR"
+});
+let historia = JSON.parse(localStorage.getItem('historia') || '[]');
 
-let contacts = JSON.parse(localStorage.getItem("contacts")) || {
-  "0712345678": "JUMA MWAKALINGA",
-  "0755123456": "MARY JOHN",
-  "0788123456": "GEORGE OSCAR",
-  "0655123456": "AMINA SALUM",
-  "0744123456": "PETER KIMARO"
-};
-
-function findReceiver(){
-  let number = document.getElementById("receiver").value.trim();
-  let info = document.getElementById("receiverInfo");
-  receiverName = contacts[number] || "";
-  if(number.length < 10){
-    info.innerText = "";
-  } else if(receiverName){
-    info.innerText = "👤 " + receiverName;
-  } else {
-    info.innerText = "⚠️ Namba haijasajiliwa";
-  }
+function sasisha(){
+document.getElementById('salio').innerText = salio.toLocaleString();
+document.getElementById('historia').innerHTML = historia.length ? historia.join('<br><br>') : 'Hakuna muamala bado';
+localStorage.setItem('salio', salio);
+localStorage.setItem('historia', JSON.stringify(historia));
+localStorage.setItem('majina', JSON.stringify(majina));
 }
-function save(){
-  localStorage.setItem("balance", balance);
-  localStorage.setItem("history", JSON.stringify(history));
-  localStorage.setItem("contacts", JSON.stringify(contacts));
-  show();
+function onyesha(id){
+document.getElementById('tuma').classList.add('hidden');
+document.getElementById('bando').classList.add('hidden');
+document.getElementById(id).classList.remove('hidden');
 }
-function show(){
-  document.getElementById("balance").innerText = "Tsh " + balance.toLocaleString();
-  let list = document.getElementById("historyList");
-  list.innerHTML = history.length ? "" : "<p>Hakuna muamala bado</p>";
-  history.forEach(h=>{
-    list.innerHTML += `<div class="item">${h}</div>`;
-  });
+function tafutaJina(){
+let n = document.getElementById('namba').value.trim();
+document.getElementById('jina').innerText = majina[n] ? '✅ ' + majina[n] : (n.length>=10 ? '⚠️ Namba haijasajiliwa' : '');
 }
-function checkPin(){
-  let entered = prompt("🔐 Andika PIN yako ya majaribio kuthibitisha:");
-  if(entered !== userPin){
-    alert("PIN sio sahihi ❌");
-    return false;
-  }
-  return true;
+function tumaPesa(){
+let n = document.getElementById('namba').value.trim();
+let k = Number(document.getElementById('kiasi').value);
+if(n.length<10 || k<=0) return alert('Weka namba na kiasi sahihi');
+if(k>salio) return alert('Salio halitoshi');
+if(!majina[n]){
+let j = prompt('Namba hii haijasajiliwa. Andika jina la mpokeaji:');
+if(!j) return;
+majina[n]=j.toUpperCase();
 }
-function login(){
-  let name = document.getElementById("name").value || "George";
-  let pin = document.getElementById("pin").value.trim();
-  if(pin.length !== 4 || isNaN(pin)) return alert("PIN lazima iwe tarakimu 4");
-  userPin = pin;
-  document.getElementById("welcome").innerText = "Karibu, " + name;
-  document.getElementById("loginBox").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-  show();
+salio -= k;
+historia.unshift('💸 Umetuma Tsh '+k.toLocaleString()+' kwenda '+majina[n]+' ('+n+')');
+sasisha(); tafutaJina();
+alert('Umefanikiwa kutuma Tsh '+k.toLocaleString()+' kwenda '+majina[n]);
 }
-function deposit(){
-  let amt = Number(document.getElementById("amount").value);
-  if(amt <= 0) return alert("Andika kiasi sahihi");
-  balance += amt;
-  history.unshift("➕ Umeweka Tsh " + amt.toLocaleString() + " - " + new Date().toLocaleString());
-  document.getElementById("amount").value = "";
-  save();
+function nunuaBando(){
+let mt = document.getElementById('mtandao').value;
+let n = document.getElementById('nambaBando').value.trim();
+let chaguo = document.getElementById('kifurushi');
+let bei = Number(chaguo.value);
+let jinaKifurushi = chaguo.options[chaguo.selectedIndex].text;
+if(n.length<10) return alert('Weka namba sahihi ya simu');
+if(bei>salio) return alert('Salio halitoshi');
+salio -= bei;
+historia.unshift('📱 Bando '+mt+': '+jinaKifurushi+' kwenda '+n);
+sasisha();
+alert('Umefanikiwa kununua bando la '+mt+'\n'+jinaKifurushi+'\nKwenda: '+n);
 }
-function withdraw(){
-  let amt = Number(document.getElementById("amount").value);
-  if(amt <= 0) return alert("Andika kiasi sahihi");
-  if(amt > balance) return alert("Salio halitoshi!");
-  if(!checkPin()) return;
-  balance -= amt;
-  history.unshift("➖ Umetoa Tsh " + amt.toLocaleString() + " - " + new Date().toLocaleString());
-  document.getElementById("amount").value = "";
-  save();
-  alert("Umetoa kwa mafanikio ✅");
-}
-function sendMoney(){
-  let receiver = document.getElementById("receiver").value.trim();
-  let amt = Number(document.getElementById("sendAmount").value);
-  if(receiver.length < 10) return alert("Andika namba sahihi ya mpokeaji");
-  if(amt <= 0) return alert("Andika kiasi sahihi");
-  if(amt > balance) return alert("Salio halitoshi!");
-
-  if(!receiverName){
-    receiverName = prompt("Namba haijasajiliwa. Andika jina la mpokeaji, litahifadhiwa:");
-    if(!receiverName) return;
-    receiverName = receiverName.toUpperCase();
-    contacts[receiver] = receiverName;
-  }
-
-  if(!confirm("Unatuma Tsh " + amt.toLocaleString() + " kwa " + receiverName + " - " + receiver + " ?")) return;
-  if(!checkPin()) return;
-
-  balance -= amt;
-  history.unshift("📤 Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiverName + " (" + receiver + ") - " + new Date().toLocaleString());
-  document.getElementById("receiver").value = "";
-  document.getElementById("receiverInfo").innerText = "";
-  document.getElementById("sendAmount").value = "";
-  receiverName = "";
-  save();
-  alert("Umetuma kwa mafanikio ✅");
-}
-function clearAll(){
-  if(!checkPin()) return;
-  if(confirm("Una uhakika unataka kufuta yote?")){
-    balance = 0; history = []; save();
-  }
-}
+sasisha();
 </script>
 </body>
 </html>
