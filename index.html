@@ -18,6 +18,7 @@ button{width:95%;padding:14px;margin:8px 0;border:none;border-radius:10px;font-s
 .history{text-align:left;margin-top:20px}
 .item{background:#0f172a;padding:12px;border-radius:10px;margin:8px 0;font-size:14px}
 hr{border:1px solid #334155;margin:25px 0}
+#receiverInfo{font-weight:bold;color:#facc15;min-height:24px;margin:5px 0}
 </style>
 </head>
 <body>
@@ -42,8 +43,8 @@ hr{border:1px solid #334155;margin:25px 0}
 
 <hr>
 <h3>📤 Tuma Pesa</h3>
-<input id="receiverName" placeholder="Jina la mpokeaji, mfano Juma">
-<input id="receiver" placeholder="Namba ya mpokeaji, mfano 0712345678">
+<input id="receiver" placeholder="Namba ya mpokeaji, mfano 0712345678" oninput="findReceiver()">
+<div id="receiverInfo"></div>
 <input id="sendAmount" type="number" placeholder="Kiasi cha kutuma">
 <button class="orange" onclick="sendMoney()">📤 Tuma Pesa</button>
 
@@ -58,10 +59,32 @@ hr{border:1px solid #334155;margin:25px 0}
 let balance = Number(localStorage.getItem("balance")) || 0;
 let history = JSON.parse(localStorage.getItem("history")) || [];
 let userPin = "";
+let receiverName = "";
 
+let contacts = JSON.parse(localStorage.getItem("contacts")) || {
+  "0712345678": "JUMA MWAKALINGA",
+  "0755123456": "MARY JOHN",
+  "0788123456": "GEORGE OSCAR",
+  "0655123456": "AMINA SALUM",
+  "0744123456": "PETER KIMARO"
+};
+
+function findReceiver(){
+  let number = document.getElementById("receiver").value.trim();
+  let info = document.getElementById("receiverInfo");
+  receiverName = contacts[number] || "";
+  if(number.length < 10){
+    info.innerText = "";
+  } else if(receiverName){
+    info.innerText = "👤 " + receiverName;
+  } else {
+    info.innerText = "⚠️ Namba haijasajiliwa";
+  }
+}
 function save(){
   localStorage.setItem("balance", balance);
   localStorage.setItem("history", JSON.stringify(history));
+  localStorage.setItem("contacts", JSON.stringify(contacts));
   show();
 }
 function show(){
@@ -110,22 +133,30 @@ function withdraw(){
   alert("Umetoa kwa mafanikio ✅");
 }
 function sendMoney(){
-  let receiverName = document.getElementById("receiverName").value.trim();
   let receiver = document.getElementById("receiver").value.trim();
   let amt = Number(document.getElementById("sendAmount").value);
-  if(receiverName.length < 2) return alert("Andika jina la mpokeaji");
   if(receiver.length < 10) return alert("Andika namba sahihi ya mpokeaji");
   if(amt <= 0) return alert("Andika kiasi sahihi");
   if(amt > balance) return alert("Salio halitoshi!");
-  if(!confirm("Unatuma Tsh " + amt.toLocaleString() + " kwa " + receiverName.toUpperCase() + " - " + receiver + " ?")) return;
+
+  if(!receiverName){
+    receiverName = prompt("Namba haijasajiliwa. Andika jina la mpokeaji, litahifadhiwa:");
+    if(!receiverName) return;
+    receiverName = receiverName.toUpperCase();
+    contacts[receiver] = receiverName;
+  }
+
+  if(!confirm("Unatuma Tsh " + amt.toLocaleString() + " kwa " + receiverName + " - " + receiver + " ?")) return;
   if(!checkPin()) return;
+
   balance -= amt;
-  history.unshift("📤 Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiverName.toUpperCase() + " (" + receiver + ") - " + new Date().toLocaleString());
-  document.getElementById("receiverName").value = "";
+  history.unshift("📤 Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiverName + " (" + receiver + ") - " + new Date().toLocaleString());
   document.getElementById("receiver").value = "";
+  document.getElementById("receiverInfo").innerText = "";
   document.getElementById("sendAmount").value = "";
+  receiverName = "";
   save();
-  alert("Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiverName.toUpperCase() + " kwa mafanikio ✅");
+  alert("Umetuma kwa mafanikio ✅");
 }
 function clearAll(){
   if(!checkPin()) return;
