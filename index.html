@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="sw"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FANY TZ</title>
 <style>
-body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px}
+body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:20px}
 .card{background:#1e293b;padding:20px;border-radius:16px;max-width:420px;margin:auto}
 h1{text-align:center;color:#facc15}
 .balance{background:#facc15;color:#111;padding:15px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold}
-.akibaBox{background:#14532d;padding:12px;border-radius:12px;text-align:center;font-size:18px;font-weight:bold;margin-top:8px}
+.akibaBox{background:#14532d;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin-top:8px}
 input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
-button{background:#22c55e;color:white;font-weight:bold}
+button{background:#22c55e;color:#fff;font-weight:bold}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
 .menu button{background:#334155}
 .yellow{color:#facc15;font-weight:bold;min-height:22px}
@@ -19,12 +17,82 @@ button{background:#22c55e;color:white;font-weight:bold}
 .history{font-size:14px;background:#0f172a;padding:12px;border-radius:10px}
 .token{background:#14532d;padding:15px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
 #pinInput{text-align:center;font-size:24px;letter-spacing:8px;background:#fff7cc}
-</style>
-</head>
-<body>
+</style></head><body>
 <div class="card">
 <h1>FANY TZ</h1>
 <div class="balance">Salio: Tsh <span id="salio">25000</span></div>
 <div class="akibaBox">🏦 Akiba Yangu: Tsh <span id="akiba">0</span></div>
-<label>🔐 Weka PIN yako kwanza (1234)</label>
-<input id="pinInput" type="password" inputmode="numeric"
+<label>🔐 PIN (1234)</label>
+<input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****">
+<div class="menu">
+<button onclick="onyesha('tuma')">💸 Tuma Pesa</button>
+<button onclick="onyesha('bando')">📱 Nunua Bando</button>
+<button onclick="onyesha('luku')">💡 Lipa LUKU</button>
+<button onclick="onyesha('bili')">🧾 Lipa Bili</button>
+<button onclick="onyesha('weka')">➕ Weka Pesa</button>
+<button onclick="onyesha('toa')">➖ Toa Pesa</button>
+<button onclick="onyesha('akibaSec')">🏦 Akiba</button>
+</div>
+<div id="tuma"><h3>Tuma Pesa</h3>
+<input id="namba" placeholder="Namba ya mpokeaji" oninput="tafutaJina()">
+<div id="jina" class="yellow"></div>
+<input id="jinaMpya" placeholder="Kama haijasajiliwa, andika jina">
+<input id="kiasi" type="number" placeholder="Kiasi">
+<button onclick="tumaPesa()">Tuma Pesa</button></div>
+<div id="bando" class="hidden"><h3>Nunua Bando</h3>
+<select id="mtandao"><option>Vodacom</option><option>Tigo</option><option>Airtel</option><option>Halotel</option></select>
+<input id="nambaBando" placeholder="Namba ya simu">
+<select id="kifurushi"><option value="500">500MB - Tsh 500</option><option value="1000">1GB - Tsh 1,000</option><option value="2000">2.5GB - Tsh 2,000</option><option value="5000">7GB - Tsh 5,000</option></select>
+<button onclick="nunuaBando()">Nunua Bando</button></div>
+<div id="luku" class="hidden"><h3>Lipa LUKU</h3>
+<input id="mita" placeholder="Namba ya mita" oninput="tafutaMita()">
+<div id="jinaMita" class="yellow"></div>
+<input id="kiasiLuku" type="number" placeholder="Kiasi">
+<button onclick="lipaLuku()">Lipa LUKU</button><div id="tokenBox"></div></div>
+<div id="bili" class="hidden"><h3>Lipa Bili</h3>
+<select id="ainaBili" onchange="badiliBili()"><option>DStv</option><option>Azam TV</option><option>Maji</option><option>Startimes</option></select>
+<input id="nambaBili" placeholder="Namba ya kadi" oninput="tafutaBili()">
+<div id="jinaBili" class="yellow"></div>
+<select id="kifurushiBili"></select>
+<button onclick="lipaBili()">Lipa Bili</button></div>
+<div id="weka" class="hidden"><h3>Weka Pesa</h3>
+<select id="chanzo"><option>Kutoka M-Pesa</option><option>Kutoka Tigo Pesa</option><option>Kutoka Benki</option></select>
+<input id="kiasiWeka" type="number" placeholder="Kiasi">
+<button onclick="wekaPesa()">Weka Pesa</button></div>
+<div id="toa" class="hidden"><h3>Toa Pesa</h3>
+<input id="nambaWakala" placeholder="Namba ya wakala 123456" oninput="tafutaWakala()">
+<div id="jinaWakala" class="yellow"></div>
+<input id="kiasiToa" type="number" placeholder="Kiasi">
+<button onclick="toaPesa()">Toa Pesa</button><div id="codeBox"></div></div>
+<div id="akibaSec" class="hidden"><h3>🏦 Akiba Yangu</h3>
+<p>Akiba: <b>Tsh <span id="akiba2">0</span></b></p>
+<input id="kiasiAkiba" type="number" placeholder="Kiasi, mfano 5000">
+<button onclick="wekaAkiba()">➕ Weka Akiba</button>
+<button onclick="toaAkiba()" style="background:#eab308;color:#111">➖ Toa Akiba</button></div>
+<h3>Historia</h3><div class="history" id="historia"></div>
+</div>
+<script>
+let salio=Number(localStorage.getItem('salio'))||25000;
+let akiba=Number(localStorage.getItem('akiba'))||0;
+let majina=JSON.parse(localStorage.getItem('majina')||'{}');
+Object.assign(majina,{"0712345678":"JUMA MWAKALINGA","0788123456":"GEORGE OSCAR"});
+let historia=JSON.parse(localStorage.getItem('historia')||'[]');
+let vif={"DStv":[["Bomba 12000",12000],["Shangwe 23000",23000]],"Azam TV":[["Lite 12000",12000],["Pure 25000",25000]],"Maji":[["5000",5000],["10000",10000]],"Startimes":[["Nyota 10000",10000],["Mambo 18000",18000]]};
+function sasisha(){salioEl=document.getElementById('salio');salioEl.innerText=salio.toLocaleString();document.getElementById('akiba').innerText=akiba.toLocaleString();document.getElementById('akiba2').innerText=akiba.toLocaleString();document.getElementById('historia').innerHTML=historia.length?historia.join('<br><br>'):'Hakuna muamala';localStorage.setItem('salio',salio);localStorage.setItem('akiba',akiba);localStorage.setItem('historia',JSON.stringify(historia));localStorage.setItem('majina',JSON.stringify(majina));}
+function pinOk(){let p=document.getElementById('pinInput').value;if(p!=='1234'){alert('PIN si sahihi, weka 1234');return false;}document.getElementById('pinInput').value='';return true;}
+function onyesha(id){['tuma','bando','luku','bili','weka','toa','akibaSec'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function tafutaJina(){let n=document.getElementById('namba').value.trim();document.getElementById('jina').innerText=majina[n]?'✅ '+majina[n]:'';}
+function tafutaMita(){document.getElementById('jinaMita').innerText=document.getElementById('mita').value.trim()=='12345678901'?'✅ GEORGE OSCAR - MBEYA':'';}
+function tafutaBili(){document.getElementById('jinaBili').innerText=document.getElementById('nambaBili').value.trim()=='1234567890'?'✅ GEORGE OSCAR':'';}
+function tafutaWakala(){document.getElementById('jinaWakala').innerText=document.getElementById('nambaWakala').value.trim()=='123456'?'✅ DUKA LA JUMA - MBEYA':'';}
+function badiliBili(){let a=document.getElementById('ainaBili').value,s=document.getElementById('kifurushiBili');s.innerHTML='';vif[a].forEach(v=>{let o=document.createElement('option');o.text=v[0];o.value=v[1];s.add(o);});}
+function tumaPesa(){let n=document.getElementById('namba').value.trim(),k=+document.getElementById('kiasi').value;if(n.length<10||k<=0||k>salio)return alert('Angalia namba/kiasi/salio');if(!majina[n]){let j=document.getElementById('jinaMpya').value.trim();if(!j)return alert('Andika jina');majina[n]=j.toUpperCase();}if(!pinOk())return;salio-=k;historia.unshift('💸 Tsh '+k.toLocaleString()+' kwenda '+majina[n]);sasisha();alert('✅ Imefanikiwa');}
+function nunuaBando(){let n=document.getElementById('nambaBando').value.trim(),c=document.getElementById('kifurushi'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba/salio');if(!pinOk())return;salio-=bei;historia.unshift('📱 Bando '+document.getElementById('mtandao').value+' '+c.options[c.selectedIndex].text);sasisha();alert('✅ Bando limefanikiwa');}
+function lipaLuku(){let m=document.getElementById('mita').value.trim(),k=+document.getElementById('kiasiLuku').value;if(m.length<11||k<=0||k>salio)return alert('Angalia mita/kiasi');if(!pinOk())return;let t='';for(let i=0;i<5;i++)t+=Math.floor(1000+Math.random()*9000)+(i<4?'-':'');salio-=k;historia.unshift('💡 LUKU '+k.toLocaleString()+' Token '+t);sasisha();document.getElementById('tokenBox').innerHTML='<div class="token">'+t+'</div>';alert('✅ LUKU '+t);}
+function lipaBili(){let n=document.getElementById('nambaBili').value.trim(),c=document.getElementById('kifurushiBili'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba/salio');if(!pinOk())return;salio-=bei;historia.unshift('🧾 '+document.getElementById('ainaBili').value+' '+c.options[c.selectedIndex].text);sasisha();alert('✅ Bili imelipwa');}
+function wekaPesa(){let k=+document.getElementById('kiasiWeka').value;if(k<=0)return alert('Weka kiasi');if(!pinOk())return;salio+=k;historia.unshift('➕ Umeweka '+k.toLocaleString());sasisha();alert('✅ Umeweka');}
+function toaPesa(){let k=+document.getElementById('kiasiToa').value,ada=Math.max(200,Math.ceil(k*0.01/100)*100);if(k<=0||k+ada>salio)return alert('Angalia kiasi/salio');if(!pinOk())return;let code=Math.floor(100000+Math.random()*900000);salio-=(k+ada);historia.unshift('➖ Umtoa '+k.toLocaleString()+' Code '+code);sasisha();document.getElementById('codeBox').innerHTML='<div class="token">'+code+'</div>';alert('✅ Code '+code);}
+function wekaAkiba(){let k=+document.getElementById('kiasiAkiba').value;if(k<=0||k>salio)return alert('Angalia kiasi/salio');if(!pinOk())return;salio-=k;akiba+=k;historia.unshift('🏦 Akiba +'+k.toLocaleString());sasisha();alert('✅ Akiba imeongezeka');}
+function toaAkiba(){let k=+document.getElementById('kiasiAkiba').value;if(k<=0||k>akiba)return alert('Akiba haitoshi');if(!pinOk())return;akiba-=k;salio+=k;historia.unshift('🏦 Akiba -'+k.toLocaleString());sasisha();alert('✅ Umetoa akiba');}
+badiliBili();sasisha();
+</script></body></html>
