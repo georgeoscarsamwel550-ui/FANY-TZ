@@ -27,7 +27,7 @@ hr{border:1px solid #334155;margin:25px 0}
 <p>FANY TZ - Karibu</p>
 <input id="name" placeholder="Jina lako">
 <input id="phone" placeholder="Namba ya simu">
-<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Weka PIN ya tarakimu 4">
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Weka PIN ya majaribio, mfano 1234">
 <button class="blue" onclick="login()">Ingia</button>
 </div>
 
@@ -42,6 +42,7 @@ hr{border:1px solid #334155;margin:25px 0}
 
 <hr>
 <h3>📤 Tuma Pesa</h3>
+<input id="receiverName" placeholder="Jina la mpokeaji, mfano Juma">
 <input id="receiver" placeholder="Namba ya mpokeaji, mfano 0712345678">
 <input id="sendAmount" type="number" placeholder="Kiasi cha kutuma">
 <button class="orange" onclick="sendMoney()">📤 Tuma Pesa</button>
@@ -72,7 +73,7 @@ function show(){
   });
 }
 function checkPin(){
-  let entered = prompt("🔐 Andika PIN yako kuthibitisha:");
+  let entered = prompt("🔐 Andika PIN yako ya majaribio kuthibitisha:");
   if(entered !== userPin){
     alert("PIN sio sahihi ❌");
     return false;
@@ -109,19 +110,22 @@ function withdraw(){
   alert("Umetoa kwa mafanikio ✅");
 }
 function sendMoney(){
+  let receiverName = document.getElementById("receiverName").value.trim();
   let receiver = document.getElementById("receiver").value.trim();
   let amt = Number(document.getElementById("sendAmount").value);
+  if(receiverName.length < 2) return alert("Andika jina la mpokeaji");
   if(receiver.length < 10) return alert("Andika namba sahihi ya mpokeaji");
   if(amt <= 0) return alert("Andika kiasi sahihi");
   if(amt > balance) return alert("Salio halitoshi!");
-  if(!confirm("Tuma Tsh " + amt.toLocaleString() + " kwa " + receiver + "?")) return;
+  if(!confirm("Unatuma Tsh " + amt.toLocaleString() + " kwa " + receiverName.toUpperCase() + " - " + receiver + " ?")) return;
   if(!checkPin()) return;
   balance -= amt;
-  history.unshift("📤 Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiver + " - " + new Date().toLocaleString());
+  history.unshift("📤 Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiverName.toUpperCase() + " (" + receiver + ") - " + new Date().toLocaleString());
+  document.getElementById("receiverName").value = "";
   document.getElementById("receiver").value = "";
   document.getElementById("sendAmount").value = "";
   save();
-  alert("Umetuma kwa mafanikio ✅");
+  alert("Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiverName.toUpperCase() + " kwa mafanikio ✅");
 }
 function clearAll(){
   if(!checkPin()) return;
