@@ -27,6 +27,7 @@ hr{border:1px solid #334155;margin:25px 0}
 <p>FANY TZ - Karibu</p>
 <input id="name" placeholder="Jina lako">
 <input id="phone" placeholder="Namba ya simu">
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Weka PIN ya tarakimu 4">
 <button class="blue" onclick="login()">Ingia</button>
 </div>
 
@@ -55,6 +56,7 @@ hr{border:1px solid #334155;margin:25px 0}
 <script>
 let balance = Number(localStorage.getItem("balance")) || 0;
 let history = JSON.parse(localStorage.getItem("history")) || [];
+let userPin = "";
 
 function save(){
   localStorage.setItem("balance", balance);
@@ -69,8 +71,19 @@ function show(){
     list.innerHTML += `<div class="item">${h}</div>`;
   });
 }
+function checkPin(){
+  let entered = prompt("🔐 Andika PIN yako kuthibitisha:");
+  if(entered !== userPin){
+    alert("PIN sio sahihi ❌");
+    return false;
+  }
+  return true;
+}
 function login(){
   let name = document.getElementById("name").value || "George";
+  let pin = document.getElementById("pin").value.trim();
+  if(pin.length !== 4 || isNaN(pin)) return alert("PIN lazima iwe tarakimu 4");
+  userPin = pin;
   document.getElementById("welcome").innerText = "Karibu, " + name;
   document.getElementById("loginBox").style.display = "none";
   document.getElementById("dashboard").style.display = "block";
@@ -88,10 +101,12 @@ function withdraw(){
   let amt = Number(document.getElementById("amount").value);
   if(amt <= 0) return alert("Andika kiasi sahihi");
   if(amt > balance) return alert("Salio halitoshi!");
+  if(!checkPin()) return;
   balance -= amt;
   history.unshift("➖ Umetoa Tsh " + amt.toLocaleString() + " - " + new Date().toLocaleString());
   document.getElementById("amount").value = "";
   save();
+  alert("Umetoa kwa mafanikio ✅");
 }
 function sendMoney(){
   let receiver = document.getElementById("receiver").value.trim();
@@ -100,6 +115,7 @@ function sendMoney(){
   if(amt <= 0) return alert("Andika kiasi sahihi");
   if(amt > balance) return alert("Salio halitoshi!");
   if(!confirm("Tuma Tsh " + amt.toLocaleString() + " kwa " + receiver + "?")) return;
+  if(!checkPin()) return;
   balance -= amt;
   history.unshift("📤 Umetuma Tsh " + amt.toLocaleString() + " kwa " + receiver + " - " + new Date().toLocaleString());
   document.getElementById("receiver").value = "";
@@ -108,6 +124,7 @@ function sendMoney(){
   alert("Umetuma kwa mafanikio ✅");
 }
 function clearAll(){
+  if(!checkPin()) return;
   if(confirm("Una uhakika unataka kufuta yote?")){
     balance = 0; history = []; save();
   }
