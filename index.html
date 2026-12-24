@@ -3,89 +3,83 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FANY TZ</title>
 <style>
-body{font-family:Arial;background:#f2f7f2;margin:0;padding:16px;color:#111}
-h1{color:#008a3d;text-align:center;margin:5px}
-.sub{text-align:center;color:#555;font-size:13px}
-.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #ddd}
+body{font-family:Arial;background:#f2f7f2;margin:0;padding:16px}
+h1{color:#008a3d;text-align:center}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0}
 .salio{background:#008a3d;color:#fff;text-align:center}
 .salio b{font-size:32px}
 input,select{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0}
 button{width:100%;background:#008a3d;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
 #msg{background:#dcfce7;color:#166534;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
 #app{display:none}
-.toka{background:#333}
-#qr{display:none;margin:10px auto;background:#fff;border:8px solid #fff}
+#qr{display:none;margin:10px auto}
 </style></head><body>
 <h1>💚 FANY TZ</h1>
-<p class="sub">Salio, akiba, tuma, bando, QR na bima</p>
 <div id="msg">Jisajili au ingia ili uendelee</div>
 
 <div id="auth" class="card">
 <h3>Jisajili / Ingia</h3>
-<label>Jina kamili</label>
-<input id="jina" placeholder="Andika jina lako">
-<label>Namba ya simu</label>
-<input id="namba" type="tel" placeholder="Mfano 0673524797">
-<label>PIN tarakimu 4</label>
-<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="****">
-<button onclick="ingia()">Jisajili / Ingia</button>
+<input id="jina" placeholder="Jina kamili">
+<input id="namba" type="tel" placeholder="Namba, mfano 0673524797">
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN tarakimu 4">
+<button type="button" onclick="ingia()">Jisajili / Ingia</button>
 </div>
 
 <div id="app">
-<div class="card salio"><p id="karibu">Salio lako</p><b id="salio">TSh 0</b><p>Akiba: <span id="akiba">TSh 0</span></p><p id="bimaHali">Bima: Huna bima</p></div>
+<div class="card salio"><p id="karibu"></p><b id="salio">TSh 0</b>
+<p>Akiba: <span id="akiba">TSh 0</span></p>
+<p id="bimaHali">Bima: Huna bima</p></div>
 
 <div class="card"><h3>Weka pesa</h3>
-<input id="wekaKiasi" type="number" placeholder="Kiasi, mfano 5000">
-<button onclick="weka()">Weka Pesa</button></div>
+<input id="wekaKiasi" type="number" placeholder="Kiasi">
+<button type="button" onclick="weka()">Weka Pesa</button></div>
 
 <div class="card"><h3>Tuma pesa</h3>
 <input id="tumaNamba" type="tel" placeholder="Namba ya mpokeaji">
 <input id="tumaKiasi" type="number" placeholder="Kiasi">
-<button onclick="tuma()">Tuma Pesa</button></div>
+<button type="button" onclick="tuma()">Tuma Pesa</button></div>
 
 <div class="card"><h3>Nunua bando</h3>
-<select id="bando">
-<option value="1000">1GB - TSh 1,000</option>
-<option value="2000">2GB - TSh 2,000</option>
-<option value="5000">5GB - TSh 5,000</option>
-</select>
-<button onclick="nunua()">Nunua Bando</button></div>
+<select id="bando"><option value="1000">1GB - 1,000</option>
+<option value="2000">2GB - 2,000</option>
+<option value="5000">5GB - 5,000</option></select>
+<button type="button" onclick="nunua()">Nunua Bando</button></div>
 
 <div class="card"><h3>Akiba</h3>
-<input id="akibaKiasi" type="number" placeholder="Kiasi cha kuweka akiba">
-<button onclick="wekaAkiba()">Weka Akiba</button></div>
+<input id="akibaKiasi" type="number" placeholder="Kiasi cha akiba">
+<button type="button" onclick="wekaAkiba()">Weka Akiba</button></div>
 
 <div class="card"><h3>📷 Kulipa kwa QR</h3>
-<input id="qrJina" placeholder="Jina la duka, mfano Duka la Peter">
+<input id="qrJina" placeholder="Jina la duka">
 <input id="qrKiasi" type="number" placeholder="Kiasi cha kulipa">
-<button onclick="tengenezaQR()">Tengeneza QR Yangu</button>
+<button type="button" onclick="tengenezaQR()">Tengeneza QR</button>
 <canvas id="qr" width="180" height="180"></canvas>
-<button onclick="lipaQR()">Lipa kwa QR</button></div>
+<button type="button" onclick="lipaQR()">Lipa kwa QR</button></div>
 
 <div class="card"><h3>🛡️ Bima ya Afya</h3>
 <select id="bima">
-<option value="5000|Bima Ndogo">Bima Ndogo - TSh 5,000 kwa mwezi</option>
-<option value="10000|Bima ya Kati">Bima ya Kati - TSh 10,000 kwa mwezi</option>
-<option value="20000|Bima Kubwa">Bima Kubwa - TSh 20,000 kwa mwezi</option>
+<option value="5000|Bima Ndogo">Bima Ndogo - 5,000</option>
+<option value="10000|Bima ya Kati">Bima ya Kati - 10,000</option>
+<option value="20000|Bima Kubwa">Bima Kubwa - 20,000</option>
 </select>
-<button onclick="nunuaBima()">Nunua Bima</button></div>
+<button type="button" onclick="nunuaBima()">Nunua Bima</button></div>
 
-<button class="toka" onclick="toka()">Toka</button>
+<button type="button" onclick="location.reload()">Toka</button>
 </div>
 
 <script>
+window.onerror=function(m){document.getElementById('msg').innerText='Kosa: '+m};
 var mtumiaji=null,salio=0,akiba=0;
 function sema(t){document.getElementById('msg').innerText=t}
-function hifadhi(){
- var wote=JSON.parse(localStorage.getItem('fanyWote')||'{}');
- wote[mtumiaji.namba]=mtumiaji;
- localStorage.setItem('fanyWote',JSON.stringify(wote));
-}
 function onyesha(){
  document.getElementById('salio').innerText='TSh '+salio.toLocaleString();
  document.getElementById('akiba').innerText='TSh '+akiba.toLocaleString();
  document.getElementById('bimaHali').innerText='Bima: '+(mtumiaji.bima||'Huna bima');
- mtumiaji.salio=salio;mtumiaji.akiba=akiba;hifadhi();
+ mtumiaji.salio=salio;mtumiaji.akiba=akiba;
+ var wote={};
+ try{wote=JSON.parse(localStorage.getItem('fanyWote')||'{}')}catch(e){}
+ wote[mtumiaji.namba]=mtumiaji;
+ try{localStorage.setItem('fanyWote',JSON.stringify(wote))}catch(e){}
 }
 function ingia(){
  var jina=document.getElementById('jina').value.trim();
@@ -95,20 +89,44 @@ function ingia(){
  if(jina.length<2)return sema('Andika jina lako kwanza');
  if(namba.length!=10)return sema('Namba lazima iwe tarakimu 10, umeandika '+namba.length);
  if(pin.length!=4)return sema('PIN lazima iwe tarakimu 4');
- var wote=JSON.parse(localStorage.getItem('fanyWote')||'{}');
+ var wote={};
+ try{wote=JSON.parse(localStorage.getItem('fanyWote')||'{}')}catch(e){}
  if(wote[namba]){mtumiaji=wote[namba];mtumiaji.jina=jina;mtumiaji.pin=pin}
  else mtumiaji={jina:jina,namba:namba,pin:pin,salio:0,akiba:0,bima:''};
  salio=mtumiaji.salio||0;akiba=mtumiaji.akiba||0;
  document.getElementById('auth').style.display='none';
  document.getElementById('app').style.display='block';
- document.getElementById('karibu').innerText='Karibu '+mtumiaji.jina+', salio lako';
- onyesha();sema('Umeingia kwa mafanikio, '+mtumiaji.jina);
+ document.getElementById('karibu').innerText='Karibu '+jina+', salio lako';
+ onyesha();sema('Umeingia kwa mafanikio, '+jina);
 }
-function toka(){location.reload()}
-function weka(){
- var k=Number(document.getElementById('wekaKiasi').value);
+function weka(){var k=Number(document.getElementById('wekaKiasi').value);
  if(k<=0)return sema('Andika kiasi kwanza');
- salio+=k;onyesha();sema('Umeweka TSh '+k.toLocaleString());
-}
-function tuma(){
- var n=document.getElementById('tumaNamba').value.replace(/[^0-9]/g,'
+ salio+=k;onyesha();sema('Umeweka TSh '+k.toLocaleString())}
+function tuma(){var n=document.getElementById('tumaNamba').value.replace(/[^0-9]/g,'');
+ var k=Number(document.getElementById('tumaKiasi').value);
+ if(n.length!=10)return sema('Andika namba sahihi ya mpokeaji');
+ if(k<=0||k>salio)return sema('Salio halitoshi');
+ salio-=k;onyesha();sema('Umetuma TSh '+k.toLocaleString()+' kwenda '+n)}
+function nunua(){var k=Number(document.getElementById('bando').value);
+ if(k>salio)return sema('Salio halitoshi, weka pesa kwanza');
+ salio-=k;onyesha();sema('Bando limenunuliwa')}
+function wekaAkiba(){var k=Number(document.getElementById('akibaKiasi').value);
+ if(k<=0||k>salio)return sema('Salio halitoshi');
+ salio-=k;akiba+=k;onyesha();sema('Umeweka akiba TSh '+k.toLocaleString())}
+function tengenezaQR(){
+ var jina=document.getElementById('qrJina').value.trim()||mtumiaji.jina;
+ var c=document.getElementById('qr'),x=c.getContext('2d');
+ c.style.display='block';x.fillStyle='#fff';x.fillRect(0,0,180,180);x.fillStyle='#000';
+ for(var i=0;i<18;i++)for(var j=0;j<18;j++)
+  if((i*j+i+j+jina.length)%3==0)x.fillRect(i*10,j*10,10,10);
+ sema('QR ya '+jina+' imetengenezwa')}
+function lipaQR(){var jina=document.getElementById('qrJina').value.trim();
+ var k=Number(document.getElementById('qrKiasi').value);
+ if(jina.length<2)return sema('Andika jina la duka kwanza');
+ if(k<=0||k>salio)return sema('Salio halitoshi');
+ salio-=k;onyesha();sema('Umelipa TSh '+k.toLocaleString()+' kwa QR kwenda '+jina)}
+function nunuaBima(){var s=document.getElementById('bima').value.split('|');
+ var k=Number(s[0]);
+ if(k>salio)return sema('Salio halitoshi, weka pesa kwanza');
+ salio-=k;mtumiaji.bima=s[1];onyesha();sema('Hongera! Una '+s[1]+' sasa')}
+</script></body></html>
