@@ -3,88 +3,74 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FANY TZ</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:#0b1220;color:#fff;margin:0;padding:14px}
-.card{background:#162033;padding:18px;border-radius:18px;max-width:460px;margin:auto}
-h1{text-align:center;color:#facc15;margin:4px}.sub{text-align:center;color:#cbd5e1;font-size:13px}
-.demo{background:#dc2626;text-align:center;padding:8px;border-radius:8px;font-weight:bold}
-.balance{background:linear-gradient(135deg,#facc15,#f59e0b);color:#111;padding:16px;border-radius:14px;text-align:center;font-size:24px;font-weight:bold;margin:12px 0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{background:#14532d;padding:12px;border-radius:12px;text-align:center;font-weight:bold}
-input,select,button{width:100%;padding:14px;margin:6px 0;border-radius:10px;border:none;font-size:16px}
-button{background:#22c55e;color:#fff;font-weight:bold}
-.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:12px 0}
-.menu button{background:#263449;font-size:13px;padding:12px 3px}
-.hidden{display:none}label{font-size:13px;color:#cbd5e1}
-.hist{background:#0b1220;padding:11px;border-radius:10px;font-size:13px;line-height:1.6}
-#msg{background:#14532d;padding:11px;border-radius:10px;text-align:center;font-weight:bold;margin:10px 0}
-.red{background:#dc2626}progress{width:100%}
-</style></head><body><div class="card">
-<div class="demo">DEMO TU - SIYO PESA HALISI</div>
-<h1>FANY TZ</h1><div class="sub">App yako ya salio, akiba na mipango</div>
-<div id="msg">Karibu FANY TZ</div>
+body{font-family:Arial;background:#f2f7f2;margin:0;padding:16px;color:#111}
+h1{color:#008a3d;text-align:center;margin:5px}
+.sub{text-align:center;color:#555;font-size:13px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #ddd}
+.salio{background:#008a3d;color:#fff;text-align:center}
+.salio b{font-size:32px}
+input,select{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0}
+button{width:100%;background:#008a3d;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
+#msg{background:#dcfce7;color:#166534;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
+</style></head><body>
+<h1>💚 FANY TZ</h1>
+<p class="sub">Salio, akiba, tuma, bando na bili</p>
+<div id="msg">Karibu George, umeingia tayari</div>
 
-<div id="auth">
-<h3>Jisajili / Ingia</h3>
-<label>Jina kamili</label><input id="jina" placeholder="Andika jina lako">
-<label>Namba ya simu</label><input id="simu" inputmode="numeric" placeholder="0788123456">
-<label>PIN ya tarakimu 4</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="****">
-<button onclick="ingia()">Jisajili / Ingia</button>
-</div>
+<div class="card salio"><p>Salio lako</p><b id="salio">TSh 0</b><p>Akiba: <span id="akiba">TSh 0</span></p></div>
 
-<div id="app" class="hidden">
-<div class="sub" id="info"></div>
-<div class="balance">Salio Langu<br>Tsh <span id="salio">0</span></div>
-<div class="row"><div class="box">Akiba<br>Tsh <span id="akiba">0</span></div>
-<div class="box" style="background:#1e3a5f">Mipango<br><span id="idadi">0</span></div></div>
-<label>PIN yako kuthibitisha miamala</label>
-<input id="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="****">
-<div class="menu">
-<button onclick="onyesha('weka')">➕<br>Weka Pesa</button>
-<button onclick="onyesha('tuma')">💸<br>Tuma</button>
-<button onclick="onyesha('bando')">📱<br>Bando</button>
-<button onclick="onyesha('luku')">💡<br>LUKU</button>
-<button onclick="onyesha('bili')">🧾<br>Bili</button>
-<button onclick="onyesha('toa')">➖<br>Toa</button>
-<button onclick="onyesha('akibaSec')">🏦<br>Akiba</button>
-<button onclick="onyesha('mipangoSec')">🎯<br>Mipango</button>
-<button onclick="onyesha('histSec')">📜<br>Historia</button>
-</div>
+<div class="card"><h3>Weka pesa</h3>
+<input id="wekaKiasi" type="number" placeholder="Kiasi, mfano 5000">
+<button onclick="weka()">Weka Pesa</button></div>
 
-<div id="weka"><h3>Weka Pesa - Demo</h3>
-<select id="chanzo"><option>M-Pesa</option><option>Mixx by Yas</option><option>Airtel Money</option><option>Halopesa</option><option>Benki</option></select>
-<input id="kWeka" type="number" placeholder="Kiasi, mfano 50000">
-<button onclick="wekaPesa()">Weka Pesa</button></div>
+<div class="card"><h3>Tuma pesa</h3>
+<input id="tumaNamba" type="tel" placeholder="Namba ya mpokeaji">
+<input id="tumaKiasi" type="number" placeholder="Kiasi">
+<button onclick="tuma()">Tuma Pesa</button></div>
 
-<div id="tuma" class="hidden"><h3>Tuma Pesa - Demo</h3>
-<select id="mtTuma"><option>FANY TZ</option><option>M-Pesa</option><option>Mixx by Yas</option><option>Airtel Money</option><option>Benki</option></select>
-<input id="nTuma" placeholder="Namba ya mpokeaji">
-<input id="jTuma" placeholder="Jina la mpokeaji">
-<input id="kTuma" type="number" placeholder="Kiasi">
-<button onclick="tumaPesa()">Tuma Pesa</button></div>
+<div class="card"><h3>Nunua bando</h3>
+<select id="bando">
+<option value="1000">1GB - TSh 1,000</option>
+<option value="2000">2GB - TSh 2,000</option>
+<option value="5000">5GB - TSh 5,000</option>
+</select>
+<button onclick="nunua()">Nunua Bando</button></div>
 
-<div id="bando" class="hidden"><h3>Bando na Dakika - Demo</h3>
-<select id="mtandao"><option>Vodacom</option><option>Yas</option><option>Airtel</option><option>Halotel</option></select>
-<input id="nBando" placeholder="Namba ya simu">
-<select id="kBando"><option value="500">500MB - Tsh 500</option><option value="1000">1GB - Tsh 1,000</option><option value="2000">2.5GB - Tsh 2,000</option><option value="5000">7GB - Tsh 5,000</option><option value="10000">15GB - Tsh 10,000</option></select>
-<button onclick="nunuaBando()">Nunua Bando</button></div>
+<div class="card"><h3>Akiba</h3>
+<input id="akibaKiasi" type="number" placeholder="Kiasi cha kuweka akiba">
+<button onclick="wekaAkiba()">Weka Akiba</button></div>
 
-<div id="luku" class="hidden"><h3>Lipa LUKU - Demo</h3>
-<input id="mita" placeholder="Namba ya mita">
-<select id="kLuku"><option value="2000">Tsh 2,000</option><option value="5000">Tsh 5,000</option><option value="10000">Tsh 10,000</option><option value="20000">Tsh 20,000</option></select>
-<button onclick="lipaLuku()">Lipa LUKU</button></div>
-
-<div id="bili" class="hidden"><h3>Lipa Bili - Demo</h3>
-<select id="ainaBili"><option>DStv</option><option>Azam TV</option><option>Startimes</option><option>Maji</option></select>
-<input id="nBili" placeholder="Namba ya kadi / akaunti">
-<input id="kBili" type="number" placeholder="Kiasi">
-<button onclick="lipaBili()">Lipa Bili</button></div>
-
-<div id="toa" class="hidden"><h3>Toa Pesa - Demo</h3>
-<select id="toaKwenda"><option>M-Pesa</option><option>Mixx by Yas</option><option>Airtel Money</option><option>Benki</option></select>
-<input id="nToa" placeholder="Namba yako">
-<input id="kToa" type="number" placeholder="Kiasi">
-<button onclick="toaPesa()">Toa Pesa</button></div>
-
-<div id="akibaSec" class="hidden"><h3>Akiba Yangu</h3>
-<input id="kAkiba" type="number" placeholder="Kiasi">
-<button onclick="akibaBadili(1)">Weka Akiba</button>
-<button onclick="akibaBadili(-1)" style="background
+<script>
+var salio=Number(localStorage.getItem('fanySalio')||0);
+var akiba=Number(localStorage.getItem('fanyAkiba')||0);
+function onyesha(){
+ document.getElementById('salio').innerText='TSh '+salio.toLocaleString();
+ document.getElementById('akiba').innerText='TSh '+akiba.toLocaleString();
+ localStorage.setItem('fanySalio',salio);
+ localStorage.setItem('fanyAkiba',akiba);
+}
+function sema(t){document.getElementById('msg').innerText=t}
+function weka(){
+ var k=Number(document.getElementById('wekaKiasi').value);
+ if(k<=0)return sema('Andika kiasi kwanza');
+ salio+=k;onyesha();sema('Umeweka TSh '+k.toLocaleString()+' kwa mafanikio');
+}
+function tuma(){
+ var n=document.getElementById('tumaNamba').value;
+ var k=Number(document.getElementById('tumaKiasi').value);
+ if(n.length<10)return sema('Andika namba sahihi ya mpokeaji');
+ if(k<=0||k>salio)return sema('Salio halitoshi au kiasi si sahihi');
+ salio-=k;onyesha();sema('Umetuma TSh '+k.toLocaleString()+' kwenda '+n);
+}
+function nunua(){
+ var k=Number(document.getElementById('bando').value);
+ if(k>salio)return sema('Salio halitoshi, weka pesa kwanza');
+ salio-=k;onyesha();sema('Bando limenunuliwa kwa TSh '+k.toLocaleString());
+}
+function wekaAkiba(){
+ var k=Number(document.getElementById('akibaKiasi').value);
+ if(k<=0||k>salio)return sema('Salio halitoshi au kiasi si sahihi');
+ salio-=k;akiba+=k;onyesha();sema('Umeweka akiba TSh '+k.toLocaleString());
+}
+onyesha();
+</script></body></html>
