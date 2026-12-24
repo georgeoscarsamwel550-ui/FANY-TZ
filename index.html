@@ -8,7 +8,7 @@ h1{color:#3b82f6;text-align:center}h3{color:#60a5fa}
 .card{background:#111827;border:2px solid #2563eb;border-radius:16px;padding:16px;margin:14px 0}
 .salio{background:#1e3a8a;border:2px solid #dc2626;text-align:center}
 .salio b{font-size:32px}
-input{width:100%;padding:14px;border:2px solid #2563eb;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0;background:#000;color:#fff}
+input,select{width:100%;padding:14px;border:2px solid #2563eb;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0;background:#000;color:#fff}
 button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
 #msg{background:#dc2626;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
 #app,#sehemu{display:none}.toka{background:#dc2626}
@@ -36,20 +36,22 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 </div>
 <script>
 var salio=0,akiba=0,huduma="";
+var mitandao="Vodacom M-Pesa/Tigo Pesa/Airtel Money/Halotel HaloPesa";
 var hudumaZote={
-"Weka pesa":["💰","Njia: M-Pesa / Tigo / Airtel"],
-"Tuma pesa":["📤","Namba ya mpokeaji","Jina la mpokeaji"],
-"Bando":["📶","Mtandao: Vodacom / Tigo / Airtel","Namba ya kuweka bando"],
+"Weka pesa":["💰","Weka pesa kwenye akaunti yako ya FANY TZ kupitia:"+mitandao+"/Wakala FANY TZ/Benki"],
+"Tuma pesa":["📤","Tuma kwenda:"+mitandao+"/FANY TZ","Namba ya mpokeaji"],
+"Lipa bili":["🧾","Aina ya bili:Bili ya Serikali/Bili ya Maji/Bili ya Umeme LUKU/DStv/Azam TV/StarTimes","Namba ya bili / control number"],
+"Bando":["📶","Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi:1GB/2GB/5GB/10GB","Namba ya kuweka bando"],
 "QR":["📷","Jina la duka"],
-"Bima":["🛡️","Aina: Ndogo / Kati / Kubwa","Jina la mgonjwa"],
-"Akiba":["🏦","Lengo la akiba"],
-"Tiketi":["🎟️","Safari: mfano Mbeya - Dar","Tarehe ya safari","Jina la abiria"],
-"Ada shule":["🎓","Jina la shule","Jina la mwanafunzi","Darasa"],
-"Michango":["🤝","Aina: Harusi / Msiba / Kanisa / Msikiti","Jina la mpokeaji"],
-"WiFi":["🌐","Mtoa huduma","Namba ya akaunti"],
-"Nje ya nchi":["✈️","Nchi","Namba ya mpokeaji","Jina la mpokeaji"],
-"Kuwekeza":["📈","Aina: Hisa / Biashara"],
-"Kodi nyumba":["🏠","Jina la mwenye nyumba","Mwezi wa kodi"]};
+"Bima":["🛡️","Aina ya bima:Bima Ndogo/Bima ya Kati/Bima Kubwa","Jina la mgonjwa"],
+"Akiba":["🏦","Lengo:Biashara/Shule/Nyumba/Dharura"],
+"Tiketi":["🎟️","Usafiri:Basi/Ndege/Treni","Safari:Mbeya-Dar/Mbeya-Mwanza/Mbeya-Arusha/Dar-Mwanza","Tarehe ya safari"],
+"Ada shule":["🎓","Ngazi:Shule ya Msingi/Sekondari/Chuo","Jina la shule","Jina la mwanafunzi"],
+"Michango":["🤝","Aina:Harusi/Msiba/Kanisa/Msikiti","Jina la mpokeaji"],
+"WiFi":["🌐","Mtoa huduma:Vodacom/Tigo/Airtel/Halotel","Namba ya akaunti"],
+"Nje ya nchi":["✈️","Nchi:Kenya/Uganda/Rwanda/Zambia/Burundi","Namba ya mpokeaji"],
+"Kuwekeza":["📈","Aina:Hisa/Biashara/Kilimo"],
+"Kodi nyumba":["🏠","Mwezi:Januari/Februari/Machi/Aprili/Mei/Juni/Julai/Agosti/Septemba/Oktoba/Novemba/Desemba","Jina la mwenye nyumba"]};
 function sema(t){document.getElementById("msg").innerText=t;}
 function onyesha(){
  document.getElementById("salio").innerText="TSh "+salio.toLocaleString();
@@ -67,8 +69,16 @@ function ingia(){
 function chagua(h){huduma=h;
  document.getElementById("hudumaJina").innerText=hudumaZote[h][0]+" "+h;
  var v="";
- for(var i=1;i<hudumaZote[h].length;i++)
-  v+="<input placeholder='"+hudumaZote[h][i]+"'>";
+ for(var i=1;i<hudumaZote[h].length;i++){
+  var f=hudumaZote[h][i];
+  if(f.indexOf(":")>0){
+   var sehemu=f.split(":");
+   v+="<label>"+sehemu[0]+"</label><select>";
+   var chaguo=sehemu[1].split("/");
+   for(var j=0;j<chaguo.length;j++)v+="<option>"+chaguo[j]+"</option>";
+   v+="</select>";
+  }else v+="<input placeholder='"+f+"'>";
+ }
  v+="<input id='kiasi' type='number' placeholder='Kiasi'>";
  document.getElementById("vipengele").innerHTML=v;
  document.getElementById("sehemu").style.display="block";
@@ -79,7 +89,7 @@ function funga(){
  document.getElementById("grid").style.display="grid";}
 function lipa(){var k=Number(document.getElementById("kiasi").value);
  if(k<=0){sema("Andika kiasi kwanza");return;}
- if(huduma=="Weka pesa"){salio+=k;onyesha();sema("Umeweka TSh "+k.toLocaleString());funga();return;}
+ if(huduma=="Weka pesa"){salio+=k;onyesha();sema("Umeweka TSh "+k.toLocaleString()+" kwenye FANY TZ");funga();return;}
  if(k>salio){sema("Salio halitoshi, weka pesa kwanza");return;}
  salio-=k;if(huduma=="Akiba")akiba+=k;
  onyesha();sema(huduma+" imekamilika: TSh "+k.toLocaleString());funga();}
