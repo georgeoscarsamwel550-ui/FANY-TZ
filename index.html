@@ -89,4 +89,35 @@ function ingia(){
  if(pin.length!=4){sema("PIN lazima iwe tarakimu 4");return;}
  var wote={};
  try{wote=JSON.parse(localStorage.getItem("fanyWote")||"{}");}catch(e){}
- if
+ if(wote[namba]){mtumiaji=wote[namba];mtumiaji.jina=jina;mtumiaji.pin=pin;}
+ else{mtumiaji={jina:jina,namba:namba,pin:pin,salio:0,akiba:0,bima:""};}
+ salio=mtumiaji.salio||0;akiba=mtumiaji.akiba||0;
+ document.getElementById("auth").style.display="none";
+ document.getElementById("app").style.display="block";
+ document.getElementById("karibu").innerText="Karibu "+jina+", salio lako";
+ onyesha();sema("Umeingia kwa mafanikio, "+jina);
+}
+function weka(){var k=Number(document.getElementById("wekaKiasi").value);
+ if(k<=0){sema("Andika kiasi kwanza");return;}
+ salio+=k;onyesha();sema("Umeweka TSh "+k.toLocaleString());}
+function tuma(){var n=document.getElementById("tumaNamba").value.replace(/[^0-9]/g,"");
+ var k=Number(document.getElementById("tumaKiasi").value);
+ if(n.length!=10){sema("Andika namba sahihi");return;}
+ if(k<=0||k>salio){sema("Salio halitoshi");return;}
+ salio-=k;onyesha();sema("Umetuma TSh "+k.toLocaleString()+" kwenda "+n);}
+function nunua(){var k=Number(document.getElementById("bando").value);
+ if(k>salio){sema("Salio halitoshi");return;}
+ salio-=k;onyesha();sema("Bando limenunuliwa");}
+function wekaAkiba(){var k=Number(document.getElementById("akibaKiasi").value);
+ if(k<=0||k>salio){sema("Salio halitoshi");return;}
+ salio-=k;akiba+=k;onyesha();sema("Umeweka akiba");}
+function lipaQR(){var j=document.getElementById("qrJina").value.trim();
+ var k=Number(document.getElementById("qrKiasi").value);
+ if(j.length<2){sema("Andika jina la duka");return;}
+ if(k<=0||k>salio){sema("Salio halitoshi");return;}
+ salio-=k;onyesha();sema("Umelipa kwa QR kwenda "+j);}
+function nunuaBima(){var s=document.getElementById("bima").value.split("|");
+ var k=Number(s[0]);
+ if(k>salio){sema("Salio halitoshi");return;}
+ salio-=k;mtumiaji.bima=s[1];onyesha();sema("Una "+s[1]+" sasa");}
+</script></body></html>
