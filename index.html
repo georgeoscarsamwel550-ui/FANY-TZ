@@ -4,144 +4,56 @@
 <title>FANY TZ</title>
 <style>
 body{font-family:Arial;background:#000;color:#fff;margin:0;padding:16px}
-h1{color:#3b82f6;text-align:center}
-h3{color:#60a5fa}
+h1{color:#3b82f6;text-align:center}h3{color:#60a5fa}
 .card{background:#111827;border:2px solid #2563eb;border-radius:16px;padding:16px;margin:14px 0}
 .salio{background:#1e3a8a;border:2px solid #dc2626;text-align:center}
 .salio b{font-size:32px}
 input,select{width:100%;padding:14px;border:2px solid #2563eb;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0;background:#000;color:#fff}
 button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
-#msg{background:#dc2626;color:#fff;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
-#app{display:none}
-.toka{background:#dc2626}
+#msg{background:#dc2626;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
+#app{display:none}.toka{background:#dc2626}
 </style></head><body>
 <h1>FANY TZ</h1>
 <div id="msg">Jisajili au ingia ili uendelee</div>
-
-<div id="auth" class="card">
-<h3>Jisajili / Ingia</h3>
+<div id="auth" class="card"><h3>Jisajili / Ingia</h3>
 <input id="jina" placeholder="Jina kamili">
 <input id="namba" type="tel" placeholder="Namba ya simu">
 <input id="pin" type="password" placeholder="PIN">
-<button type="button" onclick="ingia()">Jisajili / Ingia</button>
-</div>
+<button type="button" onclick="ingia()">Jisajili / Ingia</button></div>
 
 <div id="app">
 <div class="card salio"><p id="karibu">Karibu</p><b id="salio">TSh 0</b>
-<p>Akiba: <span id="akiba">TSh 0</span></p>
-<p id="bimaHali">Bima: Huna bima</p>
-<p id="uwekezaji">Uwekezaji: TSh 0</p></div>
+<p>Akiba: <span id="akiba">TSh 0</span></p></div>
 
 <div class="card"><h3>Weka pesa</h3>
 <input id="wekaKiasi" type="number" placeholder="Kiasi">
 <button type="button" onclick="weka()">Weka Pesa</button></div>
 
-<div class="card"><h3>Tuma pesa</h3>
-<input id="tumaNamba" type="tel" placeholder="Namba ya mpokeaji">
-<input id="tumaKiasi" type="number" placeholder="Kiasi">
-<button type="button" onclick="toa('tumaKiasi','Pesa imetumwa')">Tuma Pesa</button></div>
-
-<div class="card"><h3>Nunua bando</h3>
-<select id="bando"><option value="1000">1GB - 1,000</option>
-<option value="2000">2GB - 2,000</option>
-<option value="5000">5GB - 5,000</option></select>
-<button type="button" onclick="toa('bando','Bando limenunuliwa')">Nunua Bando</button></div>
+<div class="card"><h3>Huduma zote</h3>
+<select id="huduma">
+<option>Tuma pesa</option>
+<option>Nunua bando</option>
+<option>Kulipa kwa QR</option>
+<option>Bima ya afya</option>
+<option>1. Tiketi ya basi / ndege</option>
+<option>2. Ada ya shule</option>
+<option>3. Michango</option>
+<option>5. WiFi ya nyumbani</option>
+<option>6. Kutuma nje ya nchi</option>
+<option>7. Kuwekeza</option>
+<option>8. Kodi ya nyumba</option>
+</select>
+<input id="maelezo" placeholder="Namba / jina la mpokeaji">
+<input id="kiasi" type="number" placeholder="Kiasi">
+<button type="button" onclick="lipa()">Lipa / Tuma</button></div>
 
 <div class="card"><h3>Akiba</h3>
 <input id="akibaKiasi" type="number" placeholder="Kiasi cha akiba">
 <button type="button" onclick="wekaAkiba()">Weka Akiba</button></div>
 
-<div class="card"><h3>Kulipa kwa QR</h3>
-<input id="qrJina" placeholder="Jina la duka">
-<input id="qrKiasi" type="number" placeholder="Kiasi cha kulipa">
-<button type="button" onclick="toa('qrKiasi','Umelipa kwa QR')">Lipa kwa QR</button></div>
-
-<div class="card"><h3>Bima ya Afya</h3>
-<select id="bima">
-<option value="5000|Bima Ndogo">Bima Ndogo - 5,000</option>
-<option value="10000|Bima ya Kati">Bima ya Kati - 10,000</option>
-<option value="20000|Bima Kubwa">Bima Kubwa - 20,000</option>
-</select>
-<button type="button" onclick="nunuaBima()">Nunua Bima</button></div>
-
-<div class="card"><h3>1. Tiketi</h3>
-<select id="tiketi">
-<option value="15000">Basi Mbeya - Dar - 15,000</option>
-<option value="25000">Basi Mbeya - Mwanza - 25,000</option>
-<option value="150000">Ndege Mbeya - Dar - 150,000</option>
-</select>
-<button type="button" onclick="toa('tiketi','Tiketi imenunuliwa')">Nunua Tiketi</button></div>
-
-<div class="card"><h3>2. Ada ya Shule</h3>
-<input id="shuleJina" placeholder="Jina la shule">
-<input id="adaKiasi" type="number" placeholder="Kiasi cha ada">
-<button type="button" onclick="toa('adaKiasi','Ada imelipwa')">Lipa Ada</button></div>
-
-<div class="card"><h3>3. Michango</h3>
-<select id="mchangoAina">
-<option>Harusi</option><option>Msiba</option>
-<option>Kanisa</option><option>Msikiti</option>
-</select>
-<input id="mchangoKiasi" type="number" placeholder="Kiasi cha mchango">
-<button type="button" onclick="toa('mchangoKiasi','Mchango umetumwa')">Tuma Mchango</button></div>
-
-<div class="card"><h3>5. Intaneti ya Nyumbani WiFi</h3>
-<select id="wifi">
-<option value="30000">WiFi Mwezi 1 - 30,000</option>
-<option value="50000">WiFi Kasi Kubwa - 50,000</option>
-</select>
-<button type="button" onclick="toa('wifi','WiFi imelipwa')">Lipa WiFi</button></div>
-
-<div class="card"><h3>6. Kutuma Nje ya Nchi</h3>
-<select id="nchi"><option>Kenya</option><option>Uganda</option>
-<option>Rwanda</option><option>Zambia</option></select>
-<input id="njeNamba" type="tel" placeholder="Namba ya mpokeaji">
-<input id="njeKiasi" type="number" placeholder="Kiasi">
-<button type="button" onclick="toa('njeKiasi','Pesa imetumwa nje ya nchi')">Tuma Nje</button></div>
-
-<div class="card"><h3>7. Kuwekeza</h3>
-<input id="wekezaKiasi" type="number" placeholder="Kiasi cha kuwekeza">
-<button type="button" onclick="wekeza()">Wekeza</button></div>
-
-<div class="card"><h3>8. Kodi ya Nyumba</h3>
-<input id="mwenyeNyumba" placeholder="Jina la mwenye nyumba">
-<input id="kodiKiasi" type="number" placeholder="Kiasi cha kodi">
-<button type="button" onclick="toa('kodiKiasi','Kodi imelipwa')">Lipa Kodi</button></div>
-
 <button class="toka" type="button" onclick="location.reload()">Toka</button>
 </div>
-
 <script>
-var salio=0,akiba=0,bima="",uwekezaji=0;
+var salio=0,akiba=0;
 function sema(t){document.getElementById("msg").innerText=t;}
-function onyesha(){
- document.getElementById("salio").innerText="TSh "+salio.toLocaleString();
- document.getElementById("akiba").innerText="TSh "+akiba.toLocaleString();
- document.getElementById("bimaHali").innerText="Bima: "+(bima||"Huna bima");
- document.getElementById("uwekezaji").innerText="Uwekezaji: TSh "+uwekezaji.toLocaleString();
-}
-function ingia(){
- var jina=document.getElementById("jina").value.trim()||"Mteja";
- document.getElementById("auth").style.display="none";
- document.getElementById("app").style.display="block";
- document.getElementById("karibu").innerText="Karibu "+jina+", salio lako";
- onyesha();sema("Umeingia kwa mafanikio, "+jina);
-}
-function weka(){var k=Number(document.getElementById("wekaKiasi").value);
- if(k<=0){sema("Andika kiasi kwanza");return;}
- salio+=k;onyesha();sema("Umeweka TSh "+k.toLocaleString());}
-function toa(id,ujumbe){var k=Number(document.getElementById(id).value);
- if(k<=0){sema("Andika kiasi kwanza");return;}
- if(k>salio){sema("Salio halitoshi, weka pesa kwanza");return;}
- salio-=k;onyesha();sema(ujumbe+": TSh "+k.toLocaleString());}
-function wekaAkiba(){var k=Number(document.getElementById("akibaKiasi").value);
- if(k<=0||k>salio){sema("Salio halitoshi");return;}
- salio-=k;akiba+=k;onyesha();sema("Umeweka akiba");}
-function wekeza(){var k=Number(document.getElementById("wekezaKiasi").value);
- if(k<=0||k>salio){sema("Salio halitoshi");return;}
- salio-=k;uwekezaji+=k;onyesha();sema("Umewekeza TSh "+k.toLocaleString());}
-function nunuaBima(){var s=document.getElementById("bima").value.split("|");
- var k=Number(s[0]);
- if(k>salio){sema("Salio halitoshi");return;}
- salio-=k;bima=s[1];onyesha();sema("Una "+bima+" sasa");}
-</script></body></html>
+function on
