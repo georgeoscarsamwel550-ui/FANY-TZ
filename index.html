@@ -11,11 +11,10 @@ h1{color:#3b82f6;text-align:center}h3{color:#60a5fa}
 input{width:100%;padding:14px;border:2px solid #2563eb;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0;background:#000;color:#fff}
 button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
 #msg{background:#dc2626;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
-#app{display:none}.toka{background:#dc2626}
+#app,#sehemu{display:none}.toka{background:#dc2626}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
 .faili{background:#111827;border:2px solid #2563eb;border-radius:14px;padding:14px 4px;text-align:center;font-size:13px;font-weight:bold;color:#fff}
 .faili span{display:block;font-size:30px;margin-bottom:6px}
-.faili:active{background:#dc2626}
 </style></head><body>
 <h1>FANY TZ</h1>
 <div id="msg">Jisajili au ingia ili uendelee</div>
@@ -28,32 +27,29 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 <div id="app">
 <div class="card salio"><p id="karibu">Karibu</p><b id="salio">TSh 0</b>
 <p>Akiba: <span id="akiba">TSh 0</span></p></div>
-
-<div class="grid">
-<button class="faili" onclick="chagua('Weka pesa')"><span>💰</span>Weka pesa</button>
-<button class="faili" onclick="chagua('Tuma pesa')"><span>📤</span>Tuma pesa</button>
-<button class="faili" onclick="chagua('Nunua bando')"><span>📶</span>Bando</button>
-<button class="faili" onclick="chagua('Kulipa kwa QR')"><span>📷</span>QR</button>
-<button class="faili" onclick="chagua('Bima ya afya')"><span>🛡️</span>Bima</button>
-<button class="faili" onclick="chagua('Akiba')"><span>🏦</span>Akiba</button>
-<button class="faili" onclick="chagua('Tiketi')"><span>🎟️</span>Tiketi</button>
-<button class="faili" onclick="chagua('Ada ya shule')"><span>🎓</span>Ada shule</button>
-<button class="faili" onclick="chagua('Michango')"><span>🤝</span>Michango</button>
-<button class="faili" onclick="chagua('WiFi ya nyumbani')"><span>🌐</span>WiFi</button>
-<button class="faili" onclick="chagua('Kutuma nje ya nchi')"><span>✈️</span>Nje ya nchi</button>
-<button class="faili" onclick="chagua('Kuwekeza')"><span>📈</span>Kuwekeza</button>
-<button class="faili" onclick="chagua('Kodi ya nyumba')"><span>🏠</span>Kodi nyumba</button>
-</div>
-
-<div class="card"><h3 id="hudumaJina">Chagua huduma hapo juu</h3>
-<input id="maelezo" placeholder="Namba / jina la mpokeaji">
-<input id="kiasi" type="number" placeholder="Kiasi">
-<button type="button" onclick="lipa()">Lipa / Tuma</button></div>
-
+<div class="grid" id="grid"></div>
+<div class="card" id="sehemu"><h3 id="hudumaJina"></h3>
+<div id="vipengele"></div>
+<button type="button" onclick="lipa()">Thibitisha</button>
+<button class="toka" type="button" onclick="funga()">Rudi Nyuma</button></div>
 <button class="toka" type="button" onclick="location.reload()">Toka</button>
 </div>
 <script>
 var salio=0,akiba=0,huduma="";
+var hudumaZote={
+"Weka pesa":["💰","Njia: M-Pesa / Tigo / Airtel"],
+"Tuma pesa":["📤","Namba ya mpokeaji","Jina la mpokeaji"],
+"Bando":["📶","Mtandao: Vodacom / Tigo / Airtel","Namba ya kuweka bando"],
+"QR":["📷","Jina la duka"],
+"Bima":["🛡️","Aina: Ndogo / Kati / Kubwa","Jina la mgonjwa"],
+"Akiba":["🏦","Lengo la akiba"],
+"Tiketi":["🎟️","Safari: mfano Mbeya - Dar","Tarehe ya safari","Jina la abiria"],
+"Ada shule":["🎓","Jina la shule","Jina la mwanafunzi","Darasa"],
+"Michango":["🤝","Aina: Harusi / Msiba / Kanisa / Msikiti","Jina la mpokeaji"],
+"WiFi":["🌐","Mtoa huduma","Namba ya akaunti"],
+"Nje ya nchi":["✈️","Nchi","Namba ya mpokeaji","Jina la mpokeaji"],
+"Kuwekeza":["📈","Aina: Hisa / Biashara"],
+"Kodi nyumba":["🏠","Jina la mwenye nyumba","Mwezi wa kodi"]};
 function sema(t){document.getElementById("msg").innerText=t;}
 function onyesha(){
  document.getElementById("salio").innerText="TSh "+salio.toLocaleString();
@@ -63,17 +59,28 @@ function ingia(){
  document.getElementById("auth").style.display="none";
  document.getElementById("app").style.display="block";
  document.getElementById("karibu").innerText="Karibu "+jina+", salio lako";
+ var g="";
+ for(var h in hudumaZote)
+  g+="<button class='faili' onclick=\"chagua('"+h+"')\"><span>"+hudumaZote[h][0]+"</span>"+h+"</button>";
+ document.getElementById("grid").innerHTML=g;
  onyesha();sema("Umeingia kwa mafanikio, "+jina);}
 function chagua(h){huduma=h;
- document.getElementById("hudumaJina").innerText=h;
- sema("Umechagua: "+h);
- window.scrollTo(0,document.body.scrollHeight);}
+ document.getElementById("hudumaJina").innerText=hudumaZote[h][0]+" "+h;
+ var v="";
+ for(var i=1;i<hudumaZote[h].length;i++)
+  v+="<input placeholder='"+hudumaZote[h][i]+"'>";
+ v+="<input id='kiasi' type='number' placeholder='Kiasi'>";
+ document.getElementById("vipengele").innerHTML=v;
+ document.getElementById("sehemu").style.display="block";
+ document.getElementById("grid").style.display="none";
+ sema("Umechagua: "+h);}
+function funga(){
+ document.getElementById("sehemu").style.display="none";
+ document.getElementById("grid").style.display="grid";}
 function lipa(){var k=Number(document.getElementById("kiasi").value);
- if(!huduma){sema("Chagua huduma kwanza");return;}
  if(k<=0){sema("Andika kiasi kwanza");return;}
- if(huduma=="Weka pesa"){salio+=k;onyesha();sema("Umeweka TSh "+k.toLocaleString());return;}
+ if(huduma=="Weka pesa"){salio+=k;onyesha();sema("Umeweka TSh "+k.toLocaleString());funga();return;}
  if(k>salio){sema("Salio halitoshi, weka pesa kwanza");return;}
- salio-=k;
- if(huduma=="Akiba")akiba+=k;
- onyesha();sema(huduma+" imekamilika: TSh "+k.toLocaleString());}
+ salio-=k;if(huduma=="Akiba")akiba+=k;
+ onyesha();sema(huduma+" imekamilika: TSh "+k.toLocaleString());funga();}
 </script></body></html>
