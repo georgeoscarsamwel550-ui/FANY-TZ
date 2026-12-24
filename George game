@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Game ya Magari</title>
+<style>
+body{font-family:Arial;background:#111827;color:#fff;margin:0;padding:12px;text-align:center}
+h1{color:#22c55e;margin:4px}
+canvas{background:#374151;border-radius:14px;max-width:100%}
+button{background:#008a3d;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:17px;font-weight:bold;margin:5px}
+.vitufe button{width:42%;font-size:28px;padding:18px}
+</style></head><body>
+<h1>🚗 Game ya Magari</h1>
+<p>Pointi: <b id="pointi">0</b></p>
+<canvas id="game" width="340" height="460"></canvas>
+<div class="vitufe">
+<button ontouchstart="sogeza(-1)" onclick="sogeza(-1)">⬅️</button>
+<button ontouchstart="sogeza(1)" onclick="sogeza(1)">➡️</button>
+</div>
+<button onclick="anza()">Anza Game</button>
+<p id="msg"></p>
+<script>
+var c=document.getElementById('game'),x=c.getContext('2d');
+var gariX=145,maadui=[],pointi=0,inaendelea=false,kasi=4,mstari=0;
+function choraGari(px,py,rangi){
+ x.fillStyle=rangi;x.fillRect(px,py,50,80);
+ x.fillStyle='#bfdbfe';x.fillRect(px+8,py+15,34,20);x.fillRect(px+8,py+48,34,16);
+ x.fillStyle='#000';
+ x.fillRect(px-5,py+10,8,18);x.fillRect(px+47,py+10,8,18);
+ x.fillRect(px-5,py+52,8,18);x.fillRect(px+47,py+52,8,18);
+}
+function chora(){
+ x.clearRect(0,0,340,460);
+ x.fillStyle='#16a34a';x.fillRect(0,0,35,460);x.fillRect(305,0,35,460);
+ x.fillStyle='#fff';
+ for(var i=-40;i<460;i+=60)x.fillRect(165,i+mstari,8,35);
+ for(var i=0;i<maadui.length;i++)choraGari(maadui[i].x,maadui[i].y,'#dc2626');
+ choraGari(gariX,360,'#16a34a');
+}
+function sogeza(mwelekeo){
+ gariX+=mwelekeo*55;
+ if(gariX<40)gariX=40;
+ if(gariX>250)gariX=250;
+ chora();
+}
+function anza(){
+ gariX=145;maadui=[];pointi=0;kasi=4;inaendelea=true;
+ document.getElementById('pointi').innerText=0;
+ document.getElementById('msg').innerText='';
+ mzunguko();
+}
+function mzunguko(){
+ if(!inaendelea)return;
+ mstari=(mstari+kasi)%60;
+ if(Math.random()<0.025){
+   var njia=[50,145,240][Math.floor(Math.random()*3)];
+   maadui.push({x:njia,y:-90});
+ }
+ for(var i=maadui.length-1;i>=0;i--){
+   maadui[i].y+=kasi;
+   if(maadui[i].y>470){
+     maadui.splice(i,1);pointi++;
+     document.getElementById('pointi').innerText=pointi;
+     if(pointi%5==0)kasi+=0.7;
+   }else if(Math.abs(maadui[i].x-gariX)<48&&maadui[i].y>290&&maadui[i].y<430){
+     inaendelea=false;
+     document.getElementById('msg').innerText='💥 Umegonga! Pointi zako ni '+pointi;
+   }
+ }
+ chora();
+ requestAnimationFrame(mzunguko);
+}
+chora();
+</script></body></html>
