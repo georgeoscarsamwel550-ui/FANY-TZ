@@ -1,104 +1,143 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FANY TZ</title>
+<title>FANY TZ - Huduma za Fedha</title>
 <style>
-body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:20px}
-.card{background:#1e293b;padding:20px;border-radius:16px;max-width:420px;margin:auto}
-h1{text-align:center;color:#facc15}
-.balance{background:#facc15;color:#111;padding:15px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold}
-.akibaBox{background:#14532d;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin-top:8px}
-input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
-button{background:#22c55e;color:#fff;font-weight:bold}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
-.menu button{background:#334155}
-.yellow{color:#facc15;font-weight:bold;min-height:22px}
-.hidden{display:none}
-.history{font-size:14px;background:#0f172a;padding:12px;border-radius:10px}
-.token{background:#14532d;padding:15px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
-#pinInput{text-align:center;font-size:24px;letter-spacing:8px;background:#fff7cc}
-</style></head><body>
-<div class="card">
-<h1>FANY TZ</h1>
-<div class="balance">Salio: Tsh <span id="salio">25000</span></div>
-<div class="akibaBox">🏦 Akiba Yangu: Tsh <span id="akiba">0</span></div>
-<label>🔐 PIN (1234)</label>
+*{box-sizing:border-box}body{font-family:Arial;background:#0b1220;color:#fff;margin:0;padding:16px}
+.card{background:#162033;padding:20px;border-radius:18px;max-width:460px;margin:auto;box-shadow:0 10px 30px #0008}
+h1{text-align:center;color:#facc15;margin:4px} .sub{text-align:center;color:#cbd5e1;font-size:13px}
+.balance{background:linear-gradient(135deg,#facc15,#f59e0b);color:#111;padding:16px;border-radius:14px;text-align:center;font-size:24px;font-weight:bold;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.box{background:#14532d;padding:12px;border-radius:12px;text-align:center;font-weight:bold}
+.box2{background:#1e3a5f;padding:12px;border-radius:12px;text-align:center;font-weight:bold}
+input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:none;font-size:16px}
+button{background:#22c55e;color:#fff;font-weight:bold;cursor:pointer}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:15px 0}
+.menu button{background:#263449;font-size:13px;padding:12px 4px}
+.yellow{color:#facc15;font-weight:bold;min-height:22px}.hidden{display:none}
+.history{font-size:13px;background:#0b1220;padding:12px;border-radius:10px;line-height:1.5}
+.token{background:#14532d;padding:16px;border-radius:10px;text-align:center;font-size:21px;font-weight:bold;letter-spacing:1px}
+#pinInput{text-align:center;font-size:25px;letter-spacing:9px;background:#fff7cc}
+label{font-size:13px;color:#cbd5e1}.red{background:#dc2626}.gold{background:#eab308;color:#111}
+progress{width:100%;height:18px}
+</style></head><body><div class="card">
+<h1>FANY TZ</h1><div class="sub">GEORGE OSCAR • Akaunti: 255788123456 • MBEYA</div>
+<div class="balance">Salio<br>Tsh <span id="salio">0</span></div>
+<div class="row"><div class="box">🏦 Akiba<br>Tsh <span id="akiba">0</span></div>
+<div class="box2">💳 Mkopo<br>Tsh <span id="mkopo">0</span></div></div>
+<label>🔐 Weka PIN yako (1234) kabla ya muamala</label>
 <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****">
 <div class="menu">
-<button onclick="onyesha('tuma')">💸 Tuma Pesa</button>
-<button onclick="onyesha('bando')">📱 Nunua Bando</button>
-<button onclick="onyesha('luku')">💡 Lipa LUKU</button>
-<button onclick="onyesha('bili')">🧾 Lipa Bili</button>
-<button onclick="onyesha('weka')">➕ Weka Pesa</button>
-<button onclick="onyesha('toa')">➖ Toa Pesa</button>
-<button onclick="onyesha('akibaSec')">🏦 Akiba</button>
+<button onclick="onyesha('tuma')">💸<br>Tuma</button>
+<button onclick="onyesha('bando')">📱<br>Bando</button>
+<button onclick="onyesha('luku')">💡<br>LUKU</button>
+<button onclick="onyesha('bili')">🧾<br>Bili</button>
+<button onclick="onyesha('weka')">➕<br>Weka</button>
+<button onclick="onyesha('toa')">➖<br>Toa</button>
+<button onclick="onyesha('akibaSec')">🏦<br>Akiba</button>
+<button onclick="onyesha('mkopoSec')">💳<br>Mkopo</button>
+<button onclick="onyesha('histSec')">📜<br>Historia</button>
 </div>
-<div id="tuma"><h3>Tuma Pesa</h3>
-<input id="namba" placeholder="Namba ya mpokeaji" oninput="tafutaJina()">
+
+<div id="tuma"><h3>💸 Tuma Pesa</h3>
+<label>Mtandao wa mpokeaji</label><select id="mtTuma"><option>FANY TZ</option><option>M-Pesa</option><option>Tigo Pesa</option><option>Airtel Money</option><option>Halopesa</option><option>Benki</option></select>
+<label>Namba ya simu / akaunti</label><input id="namba" placeholder="0712345678" oninput="tafuta('namba','jina')">
 <div id="jina" class="yellow"></div>
-<input id="jinaMpya" placeholder="Kama haijasajiliwa, andika jina">
-<input id="kiasi" type="number" placeholder="Kiasi">
+<input id="jinaMpya" placeholder="Kama haijasajiliwa: jina kamili la mpokeaji">
+<label>Kiasi (Tsh)</label><input id="kiasi" type="number" placeholder="10000" oninput="adaTuma()">
+<div id="adaInfo" class="yellow"></div>
+<label>Maelezo</label><input id="maelezo" placeholder="Mfano: Malipo ya bidhaa">
 <button onclick="tumaPesa()">Tuma Pesa</button></div>
-<div id="bando" class="hidden"><h3>Nunua Bando</h3>
+
+<div id="bando" class="hidden"><h3>📱 Bando na Dakika</h3>
 <select id="mtandao"><option>Vodacom</option><option>Tigo</option><option>Airtel</option><option>Halotel</option></select>
-<input id="nambaBando" placeholder="Namba ya simu">
-<select id="kifurushi"><option value="500">500MB - Tsh 500</option><option value="1000">1GB - Tsh 1,000</option><option value="2000">2.5GB - Tsh 2,000</option><option value="5000">7GB - Tsh 5,000</option></select>
-<button onclick="nunuaBando()">Nunua Bando</button></div>
-<div id="luku" class="hidden"><h3>Lipa LUKU</h3>
-<input id="mita" placeholder="Namba ya mita" oninput="tafutaMita()">
+<input id="nambaBando" placeholder="Namba ya simu" oninput="tafuta('nambaBando','jinaBando')">
+<div id="jinaBando" class="yellow"></div>
+<select id="ainaKif" onchange="badiliKif()"><option value="bando">Bando la Internet</option><option value="dakika">Dakika za Kupiga</option><option value="sms">SMS</option></select>
+<select id="kifurushi"></select>
+<button onclick="nunuaBando()">Nunua</button></div>
+
+<div id="luku" class="hidden"><h3>💡 Lipa LUKU - TANESCO</h3>
+<label>Namba ya mita (tarakimu 11)</label><input id="mita" placeholder="12345678901" oninput="tafutaMita()">
 <div id="jinaMita" class="yellow"></div>
-<input id="kiasiLuku" type="number" placeholder="Kiasi">
-<button onclick="lipaLuku()">Lipa LUKU</button><div id="tokenBox"></div></div>
-<div id="bili" class="hidden"><h3>Lipa Bili</h3>
-<select id="ainaBili" onchange="badiliBili()"><option>DStv</option><option>Azam TV</option><option>Maji</option><option>Startimes</option></select>
-<input id="nambaBili" placeholder="Namba ya kadi" oninput="tafutaBili()">
-<div id="jinaBili" class="yellow"></div>
-<select id="kifurushiBili"></select>
+<select id="kiasiLuku"><option value="2000">Tsh 2,000</option><option value="5000">Tsh 5,000</option><option value="10000">Tsh 10,000</option><option value="20000">Tsh 20,000</option><option value="50000">Tsh 50,000</option></select>
+<button onclick="lipaLuku()">Lipa na Pata Token</button><div id="tokenBox"></div></div>
+
+<div id="bili" class="hidden"><h3>🧾 Lipa Bili</h3>
+<select id="ainaBili" onchange="badiliBili()"><option>DStv</option><option>Azam TV</option><option>Startimes</option><option>Maji - Mbeya UWSA</option><option>Netflix</option></select>
+<label>Namba ya kadi / akaunti ya bili</label><input id="nambaBili" placeholder="1234567890" oninput="tafuta('nambaBili','jinaBili')">
+<div id="jinaBili" class="yellow"></div><select id="kifurushiBili"></select>
 <button onclick="lipaBili()">Lipa Bili</button></div>
-<div id="weka" class="hidden"><h3>Weka Pesa</h3>
+
+<div id="weka" class="hidden"><h3>➕ Weka Pesa</h3>
 <label>Pesa inatoka wapi?</label>
-<select id="chanzo" onchange="badiliChanzo()">
-<option>M-Pesa</option><option>Tigo Pesa</option><option>Airtel Money</option><option>Halopesa</option><option>Benki</option>
-</select>
-<div id="benkiBox" class="hidden">
-<label>Chagua Benki</label>
-<select id="benki"><option>NMB</option><option>CRDB</option><option>NBC</option><option>Equity</option><option>Absa</option><option>Stanbic</option></select>
-</div>
+<select id="chanzo" onchange="badiliChanzo()"><option>M-Pesa</option><option>Tigo Pesa</option><option>Airtel Money</option><option>Halopesa</option><option>Benki</option></select>
+<div id="benkiBox" class="hidden"><label>Chagua Benki</label>
+<select id="benki"><option>NMB</option><option>CRDB</option><option>NBC</option><option>Equity Bank</option><option>Absa</option><option>Stanbic</option><option>TPB</option></select></div>
 <label id="leboNamba">Namba ya simu</label>
-<input id="nambaChanzo" placeholder="Mfano 0712345678" oninput="tafutaChanzo()">
+<input id="nambaChanzo" placeholder="0712345678" oninput="tafuta('nambaChanzo','jinaChanzo')">
 <div id="jinaChanzo" class="yellow"></div>
-<input id="jinaChanzoMpya" placeholder="Kama haijasajiliwa, andika jina la mwenye akaunti">
-<input id="kiasiWeka" type="number" placeholder="Kiasi">
+<input id="jinaChanzoMpya" placeholder="Kama haijasajiliwa: jina la mwenye akaunti">
+<label>Kiasi (Tsh)</label><input id="kiasiWeka" type="number" placeholder="20000">
 <button onclick="wekaPesa()">Weka Pesa</button></div>
-<div id="toa" class="hidden"><h3>Toa Pesa</h3>
-<input id="nambaWakala" placeholder="Namba ya wakala 123456" oninput="tafutaWakala()">
+
+<div id="toa" class="hidden"><h3>➖ Toa Pesa kwa Wakala</h3>
+<label>Namba ya wakala</label><input id="nambaWakala" placeholder="123456" oninput="tafutaWakala()">
 <div id="jinaWakala" class="yellow"></div>
-<input id="kiasiToa" type="number" placeholder="Kiasi">
+<label>Kiasi</label><input id="kiasiToa" type="number" placeholder="20000" oninput="adaToa()">
+<div id="adaToaInfo" class="yellow"></div>
 <button onclick="toaPesa()">Toa Pesa</button><div id="codeBox"></div></div>
+
 <div id="akibaSec" class="hidden"><h3>🏦 Akiba Yangu</h3>
-<p>Akiba: <b>Tsh <span id="akiba2">0</span></b></p>
-<input id="kiasiAkiba" type="number" placeholder="Kiasi, mfano 5000">
+<p>Akiba: <b>Tsh <span id="akiba2">0</span></b> / Lengo: Tsh <span id="lengoTxt">100,000</span></p>
+<progress id="prog" value="0" max="100000"></progress>
+<label>Lengo la akiba</label><input id="lengo" type="number" value="100000">
+<label>Kiasi</label><input id="kiasiAkiba" type="number" placeholder="5000">
 <button onclick="wekaAkiba()">➕ Weka Akiba</button>
-<button onclick="toaAkiba()" style="background:#eab308;color:#111">➖ Toa Akiba</button></div>
-<h3>Historia</h3><div class="history" id="historia"></div>
+<button class="gold" onclick="toaAkiba()">➖ Toa Akiba</button></div>
+
+<div id="mkopoSec" class="hidden"><h3>💳 Mkopo</h3>
+<p>Deni lako: <b>Tsh <span id="mkopo2">0</span></b><br>Kiwango chako: Tsh 50,000 • Riba 10%</p>
+<label>Kiasi cha mkopo / kulipa</label><input id="kiasiMkopo" type="number" placeholder="10000">
+<button onclick="ombaMkopo()">Omba Mkopo</button>
+<button class="gold" onclick="lipaMkopo()">Lipa Mkopo</button></div>
+
+<div id="histSec" class="hidden"><h3>📜 Historia ya Miamala</h3>
+<div class="history" id="historia"></div>
+<button class="red" onclick="futaHistoria()">Futa Historia</button></div>
 </div>
 <script>
-let salio=Number(localStorage.getItem('salio'))||25000;
-let akiba=Number(localStorage.getItem('akiba'))||0;
+let salio=+localStorage.getItem('salio')||25000, akiba=+localStorage.getItem('akiba')||0, mkopo=+localStorage.getItem('mkopo')||0;
 let majina=JSON.parse(localStorage.getItem('majina')||'{}');
-Object.assign(majina,{"0712345678":"JUMA MWAKALINGA","0788123456":"GEORGE OSCAR","1234567890":"GEORGE OSCAR"});
+Object.assign(majina,{"0712345678":"JUMA MWAKALINGA","0788123456":"GEORGE OSCAR","1234567890":"GEORGE OSCAR","0755123456":"MARIA JOHN"});
 let historia=JSON.parse(localStorage.getItem('historia')||'[]');
-let vif={"DStv":[["Bomba 12000",12000],["Shangwe 23000",23000]],"Azam TV":[["Lite 12000",12000],["Pure 25000",25000]],"Maji":[["5000",5000],["10000",10000]],"Startimes":[["Nyota 10000",10000],["Mambo 18000",18000]]};
-function sasisha(){document.getElementById('salio').innerText=salio.toLocaleString();document.getElementById('akiba').innerText=akiba.toLocaleString();document.getElementById('akiba2').innerText=akiba.toLocaleString();document.getElementById('historia').innerHTML=historia.length?historia.join('<br><br>'):'Hakuna muamala';localStorage.setItem('salio',salio);localStorage.setItem('akiba',akiba);localStorage.setItem('historia',JSON.stringify(historia));localStorage.setItem('majina',JSON.stringify(majina));}
-function pinOk(){let p=document.getElementById('pinInput').value;if(p!=='1234'){alert('PIN si sahihi, weka 1234');return false;}document.getElementById('pinInput').value='';return true;}
-function onyesha(id){['tuma','bando','luku','bili','weka','toa','akibaSec'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-function tafutaJina(){let n=document.getElementById('namba').value.trim();document.getElementById('jina').innerText=majina[n]?'✅ '+majina[n]:'';}
-function tafutaMita(){document.getElementById('jinaMita').innerText=document.getElementById('mita').value.trim()=='12345678901'?'✅ GEORGE OSCAR - MBEYA':'';}
-function tafutaBili(){document.getElementById('jinaBili').innerText=document.getElementById('nambaBili').value.trim()=='1234567890'?'✅ GEORGE OSCAR':'';}
-function tafutaWakala(){document.getElementById('jinaWakala').innerText=document.getElementById('nambaWakala').value.trim()=='123456'?'✅ DUKA LA JUMA - MBEYA':'';}
-function badiliBili(){let a=document.getElementById('ainaBili').value,s=document.getElementById('kifurushiBili');s.innerHTML='';vif[a].forEach(v=>{let o=document.createElement('option');o.text=v[0];o.value=v[1];s.add(o);});}
-function badiliChanzo(){let c=document.getElementById('chanzo').value,b=document.getElementById('benkiBox'),l=document.getElementById('leboNamba'),n=document.getElementById('nambaChanzo');if(c=='Benki'){b.classList.remove('hidden');l.innerText='Namba ya akaunti ya benki';n.placeholder='Mfano 1234567890';}else{b.classList.add('hidden');l.innerText='Namba ya simu ya '+c;n.placeholder='Mfano 0712345678';}tafutaChanzo();}
-function tafutaChanzo(){let n=document.getElementById('nambaChanzo').value.trim();document.getElementById('jinaChanzo').innerText=majina[n]?'✅ '+majina[n]:'';}
-function tumaPesa(){let n=document.getElementById('namba').value.trim(),k=+document.getElementById('kiasi').value;if(n.length<10||k<=0||k>salio)return alert('Angalia namba/kiasi/salio');if(!majina[n]){let j=document.getElementById('jinaMpya').value.trim();if(!j)return alert('Andika jina');majina[n]=j.toUpperCase();}if(!pinOk())return;salio-=k;historia.unshift('💸 Tsh '+k.toLocaleString()+' kwenda '+majina[n]+' ('+n+')');sasisha();alert('✅ Imefanikiwa');}
-function nunuaBando(){let n=document.getElementById('nambaBando').value.trim(),c=document.getElementById('kifurushi'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba/salio');if(!pinOk())return;salio-=bei;historia.unshift('📱 Bando '+document.getElementById('mtandao').value+' '+c.options[c.selectedIndex].text+' kwenda '+n);sasisha();alert('✅ Bando limefanikiwa');}
-function lipaLuku(){let m=document.getElementById('mita').value.trim(),k=+document.getElementById('kiasiLuku').value;if(m.length
+let vif={"DStv":[["Bomba - 12,000",12000],["Shangwe - 23,000",23000],["Compact - 55,000",55000]],"Azam TV":[["Lite - 12,000",12000],["Pure - 25,000",25000],["Play - 35,000",35000]],"Startimes":[["Nyota - 10,000",10000],["Mambo - 18,000",18000]],"Maji - Mbeya UWSA":[["Maji 5,000",5000],["Maji 10,000",10000],["Maji 20,000",20000]],"Netflix":[["Mobile - 8,000",8000],["Standard - 25,000",25000]]};
+let kifs={bando:[["500MB siku1 - 500",500],["1GB siku1 - 1,000",1000],["2.5GB siku7 - 2,000",2000],["7GB siku30 - 5,000",5000],["15GB siku30 - 10,000",10000]],dakika:[["Dakika 30 - 500",500],["Dakika 100 - 1,000",1000],["Dakika 300 - 3,000",3000]],sms:[["SMS 100 - 300",300],["SMS 500 - 1,000",1000]]};
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString();
+function sasisha(){$('salio').innerText=fmt(salio);$('akiba').innerText=fmt(akiba);$('akiba2').innerText=fmt(akiba);$('mkopo').innerText=fmt(mkopo);$('mkopo2').innerText=fmt(mkopo);let l=+$('lengo').value||100000;$('lengoTxt').innerText=fmt(l);$('prog').max=l;$('prog').value=akiba;$('historia').innerHTML=historia.length?historia.join('<hr>'):'Hakuna muamala bado';localStorage.setItem('salio',salio);localStorage.setItem('akiba',akiba);localStorage.setItem('mkopo',mkopo);localStorage.setItem('historia',JSON.stringify(historia));localStorage.setItem('majina',JSON.stringify(majina));}
+function risiti(txt){let r='🧾 RISITI FANY TZ<br>'+txt+'<br>Muda: '+new Date().toLocaleString()+'<br>Salio jipya: Tsh '+fmt(salio);historia.unshift(r);sasisha();alert('✅ IMEFANIKIWA\n\n'+txt.replace(/<br>/g,'\n')+'\nSalio jipya: Tsh '+fmt(salio));}
+function pinOk(){if($('pinInput').value!=='1234'){alert('❌ PIN si sahihi. Weka 1234 juu.');return false;}$('pinInput').value='';return true;}
+function onyesha(id){['tuma','bando','luku','bili','weka','toa','akibaSec','mkopoSec','histSec'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo(0,0);}
+function tafuta(input,out){let n=$(input).value.trim();$(out).innerText=majina[n]?'✅ '+majina[n]:(n.length>=10?'⚠️ Haijasajiliwa, andika jina chini':'');}
+function jinaLa(n,inputMpya){if(majina[n])return majina[n];let j=$(inputMpya).value.trim();if(!j){alert('Andika jina kamili, namba haijasajiliwa');return null;}majina[n]=j.toUpperCase();return majina[n];}
+function ada(k){return k<=1000?50:k<=10000?200:k<=50000?500:1000;}
+function adaTuma(){let k=+$('kiasi').value;$('adaInfo').innerText=k>0?'Ada: Tsh '+fmt(ada(k))+' • Jumla: Tsh '+fmt(k+ada(k)):'';}
+function adaToa(){let k=+$('kiasiToa').value;$('adaToaInfo').innerText=k>0?'Ada ya wakala: Tsh '+fmt(ada(k))+' • Jumla: Tsh '+fmt(k+ada(k)):'';}
+function tafutaMita(){$('jinaMita').innerText=$('mita').value.trim()=='12345678901'?'✅ GEORGE OSCAR - MBEYA MJINI':'';}
+function tafutaWakala(){$('jinaWakala').innerText=$('nambaWakala').value.trim()=='123456'?'✅ DUKA LA JUMA - SOKO KUU MBEYA':'';}
+function badiliBili(){let s=$('kifurushiBili');s.innerHTML='';vif[$('ainaBili').value].forEach(v=>{let o=document.createElement('option');o.text=v[0];o.value=v[1];s.add(o);});}
+function badiliKif(){let s=$('kifurushi');s.innerHTML='';kifs[$('ainaKif').value].forEach(v=>{let o=document.createElement('option');o.text=v[0];o.value=v[1];s.add(o);});}
+function badiliChanzo(){let c=$('chanzo').value;if(c=='Benki'){$('benkiBox').classList.remove('hidden');$('leboNamba').innerText='Namba ya akaunti ya benki';$('nambaChanzo').placeholder='1234567890';}else{$('benkiBox').classList.add('hidden');$('leboNamba').innerText='Namba ya simu ya '+c;$('nambaChanzo').placeholder='0712345678';}tafuta('nambaChanzo','jinaChanzo');}
+function tumaPesa(){let n=$('namba').value.trim(),k=+$('kiasi').value,a=ada(k);if(n.length<10||k<=0)return alert('Weka namba na kiasi sahihi');if(k+a>salio)return alert('Salio halitoshi pamoja na ada');let j=jinaLa(n,'jinaMpya');if(!j)return;if(!confirm('Tuma Tsh '+fmt(k)+' kwenda '+j+' ('+n+')\nAda: '+fmt(a)+'\nJumla: '+fmt(k+a)+'?'))return;if(!pinOk())return;salio-=k+a;risiti('Umetuma Tsh '+fmt(k)+' kwenda '+j+'<br>Namba: '+n+' • '+$('mtTuma').value+'<br>Ada: Tsh '+fmt(a)+'<br>'+$('maelezo').value);}
+function nunuaBando(){let n=$('nambaBando').value.trim(),c=$('kifurushi'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba/salio');if(!confirm('Nunua '+c.options[c.selectedIndex].text+' kwa '+n+'?'))return;if(!pinOk())return;salio-=bei;risiti('Umenunua '+$('mtandao').value+' '+c.options[c.selectedIndex].text+'<br>Namba: '+n);}
+function lipaLuku(){let m=$('mita').value.trim(),k=+$('kiasiLuku').value;if(m.length!=11||k>salio)return alert('Mita lazima tarakimu 11, angalia salio');if(!confirm('Lipa LUKU Tsh '+fmt(k)+' mita '+m+'?'))return;if(!pinOk())return;let t='';for(let i=0;i<5;i++)t+=Math.floor(1000+Math.random()*9000)+(i<4?'-':'');salio-=k;$('tokenBox').innerHTML='<div class="token">TOKEN<br>'+t+'</div>';risiti('LUKU Tsh '+fmt(k)+'<br>Mita: '+m+'<br>Token: '+t);}
+function lipaBili(){let n=$('nambaBili').value.trim(),c=$('kifurushiBili'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba ya kadi/salio');let j=jinaLa(n,'jinaMpya')||'';if(!confirm('Lipa '+$('ainaBili').value+' '+c.options[c.selectedIndex].text+' akaunti '+n+'?'))return;if(!pinOk())return;salio-=bei;risiti('Umelipa '+$('ainaBili').value+'<br>'+c.options[c.selectedIndex].text+'<br>Akaunti: '+n);}
+function wekaPesa(){let c=$('chanzo').value,n=$('nambaChanzo').value.trim(),k=+$('kiasiWeka').value;let chanzo=c=='Benki'?'Benki '+$('benki').value:c;if(n.length<10)return alert(c=='Benki'?'Weka namba ya akaunti sahihi':'Weka namba ya simu sahihi');if(k<=0)return alert('Weka kiasi');let j=jinaLa(n,'jinaChanzoMpya');if(!j)return;if(!confirm('Weka Tsh '+fmt(k)+' kutoka '+chanzo+'\n'+j+'\nAkaunti/Namba: '+n+'?'))return;if(!pinOk())return;salio+=k;risiti('Umeweka Tsh '+fmt(k)+'<br>Kutoka: '+chanzo+'<br>'+j+' ('+n+')');}
+function toaPesa(){let w=$('nambaWakala').value.trim(),k=+$('kiasiToa').value,a=ada(k);if(w.length<6||k<=0||k+a>salio)return alert('Angalia wakala/kiasi/salio');if(!confirm('Toa Tsh '+fmt(k)+' kwa wakala '+w+'\nAda: '+fmt(a)+'?'))return;if(!pinOk())return;let code=Math.floor(100000+Math.random()*900000);salio-=k+a;$('codeBox').innerHTML='<div class="token">CODE YA KUTOA<br>'+code+'</div>';risiti('Umetoa Tsh '+fmt(k)+'<br>Wakala: '+w+'<br>Code: '+code+'<br>Ada: Tsh '+fmt(a));}
+function wekaAkiba(){let k=+$('kiasiAkiba').value;if(k<=0||k>salio)return alert('Angalia kiasi/salio');if(!pinOk())return;salio-=k;akiba+=k;risiti('Umeweka akiba Tsh '+fmt(k)+'<br>Akiba sasa: Tsh '+fmt(akiba));}
+function toaAkiba(){let k=+$('kiasiAkiba').value;if(k<=0||k>akiba)return alert('Akiba haitoshi');if(!pinOk())return;akiba-=k;salio+=k;risiti('Umetoa akiba Tsh '+fmt(k)+'<br>Akiba sasa: Tsh '+fmt(akiba));}
+function ombaMkopo(){let k=+$('kiasiMkopo').value;if(k<=0||mkopo+k>50000)return alert('Kiwango cha mkopo ni 50,000');if(!confirm('Omba mkopo Tsh '+fmt(k)+'\nRiba 10%: utalipa Tsh '+fmt(k*1.1)+'?'))return;if(!pinOk())return;mkopo+=Math.round(k*1.1);salio+=k;risiti('Umepata mkopo Tsh '+fmt(k)+'<br>Deni: Tsh '+fmt(mkopo));}
+function lipaMkopo(){let k=+$('kiasiMkopo').value;if(k<=0||k>salio||k>mkopo)return alert('Angalia kiasi, salio na deni');if(!pinOk())return;salio-=k;mkopo-=k;risiti('Umelipa mkopo Tsh '+fmt(k)+'<br>Deni lililobaki: Tsh '+fmt(mkopo));}
+function futaHistoria(){if(confirm('Futa historia yote?')){historia=[];sasisha();}}
+badiliBili();badiliKif();badiliChanzo();sasisha();
+</script></body></html>
