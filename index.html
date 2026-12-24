@@ -21,13 +21,13 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 <div id="auth" class="card">
 <h3>Jisajili / Ingia</h3>
 <input id="jina" placeholder="Jina kamili">
-<input id="namba" type="tel" placeholder="Namba, mfano 0673524797">
-<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN tarakimu 4">
+<input id="namba" type="tel" placeholder="Namba ya simu">
+<input id="pin" type="password" placeholder="PIN">
 <button type="button" onclick="ingia()">Jisajili / Ingia</button>
 </div>
 
 <div id="app">
-<div class="card salio"><p id="karibu"></p><b id="salio">TSh 0</b>
+<div class="card salio"><p id="karibu">Karibu</p><b id="salio">TSh 0</b>
 <p>Akiba: <span id="akiba">TSh 0</span></p>
 <p id="bimaHali">Bima: Huna bima</p></div>
 
@@ -51,73 +51,4 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 <button type="button" onclick="wekaAkiba()">Weka Akiba</button></div>
 
 <div class="card"><h3>Kulipa kwa QR</h3>
-<input id="qrJina" placeholder="Jina la duka">
-<input id="qrKiasi" type="number" placeholder="Kiasi cha kulipa">
-<button type="button" onclick="lipaQR()">Lipa kwa QR</button></div>
-
-<div class="card"><h3>Bima ya Afya</h3>
-<select id="bima">
-<option value="5000|Bima Ndogo">Bima Ndogo - 5,000</option>
-<option value="10000|Bima ya Kati">Bima ya Kati - 10,000</option>
-<option value="20000|Bima Kubwa">Bima Kubwa - 20,000</option>
-</select>
-<button type="button" onclick="nunuaBima()">Nunua Bima</button></div>
-
-<button class="toka" type="button" onclick="location.reload()">Toka</button>
-</div>
-
-<script>
-var mtumiaji=null,salio=0,akiba=0;
-function sema(t){document.getElementById("msg").innerText=t;}
-function onyesha(){
- document.getElementById("salio").innerText="TSh "+salio.toLocaleString();
- document.getElementById("akiba").innerText="TSh "+akiba.toLocaleString();
- document.getElementById("bimaHali").innerText="Bima: "+(mtumiaji.bima||"Huna bima");
- mtumiaji.salio=salio;mtumiaji.akiba=akiba;
- var wote={};
- try{wote=JSON.parse(localStorage.getItem("fanyWote")||"{}");}catch(e){}
- wote[mtumiaji.namba]=mtumiaji;
- try{localStorage.setItem("fanyWote",JSON.stringify(wote));}catch(e){}
-}
-function ingia(){
- var jina=document.getElementById("jina").value.trim();
- var namba=document.getElementById("namba").value.replace(/[^0-9]/g,"");
- var pin=document.getElementById("pin").value.replace(/[^0-9]/g,"");
- if(namba.length==12&&namba.indexOf("255")==0)namba="0"+namba.substring(3);
- if(jina.length<2){sema("Andika jina lako kwanza");return;}
- if(namba.length!=10){sema("Namba lazima iwe tarakimu 10");return;}
- if(pin.length!=4){sema("PIN lazima iwe tarakimu 4");return;}
- var wote={};
- try{wote=JSON.parse(localStorage.getItem("fanyWote")||"{}");}catch(e){}
- if(wote[namba]){mtumiaji=wote[namba];mtumiaji.jina=jina;mtumiaji.pin=pin;}
- else{mtumiaji={jina:jina,namba:namba,pin:pin,salio:0,akiba:0,bima:""};}
- salio=mtumiaji.salio||0;akiba=mtumiaji.akiba||0;
- document.getElementById("auth").style.display="none";
- document.getElementById("app").style.display="block";
- document.getElementById("karibu").innerText="Karibu "+jina+", salio lako";
- onyesha();sema("Umeingia kwa mafanikio, "+jina);
-}
-function weka(){var k=Number(document.getElementById("wekaKiasi").value);
- if(k<=0){sema("Andika kiasi kwanza");return;}
- salio+=k;onyesha();sema("Umeweka TSh "+k.toLocaleString());}
-function tuma(){var n=document.getElementById("tumaNamba").value.replace(/[^0-9]/g,"");
- var k=Number(document.getElementById("tumaKiasi").value);
- if(n.length!=10){sema("Andika namba sahihi");return;}
- if(k<=0||k>salio){sema("Salio halitoshi");return;}
- salio-=k;onyesha();sema("Umetuma TSh "+k.toLocaleString()+" kwenda "+n);}
-function nunua(){var k=Number(document.getElementById("bando").value);
- if(k>salio){sema("Salio halitoshi");return;}
- salio-=k;onyesha();sema("Bando limenunuliwa");}
-function wekaAkiba(){var k=Number(document.getElementById("akibaKiasi").value);
- if(k<=0||k>salio){sema("Salio halitoshi");return;}
- salio-=k;akiba+=k;onyesha();sema("Umeweka akiba");}
-function lipaQR(){var j=document.getElementById("qrJina").value.trim();
- var k=Number(document.getElementById("qrKiasi").value);
- if(j.length<2){sema("Andika jina la duka");return;}
- if(k<=0||k>salio){sema("Salio halitoshi");return;}
- salio-=k;onyesha();sema("Umelipa kwa QR kwenda "+j);}
-function nunuaBima(){var s=document.getElementById("bima").value.split("|");
- var k=Number(s[0]);
- if(k>salio){sema("Salio halitoshi");return;}
- salio-=k;mtumiaji.bima=s[1];onyesha();sema("Una "+s[1]+" sasa");}
-</script></body></html>
+<input id="
