@@ -12,12 +12,26 @@ h1{color:#008a3d;text-align:center;margin:5px}
 input,select{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0}
 button{width:100%;background:#008a3d;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
 #msg{background:#dcfce7;color:#166534;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
+#app{display:none}
+.toka{background:#333}
 </style></head><body>
 <h1>💚 FANY TZ</h1>
 <p class="sub">Salio, akiba, tuma, bando na bili</p>
-<div id="msg">Karibu George, umeingia tayari</div>
+<div id="msg">Jisajili au ingia ili uendelee</div>
 
-<div class="card salio"><p>Salio lako</p><b id="salio">TSh 0</b><p>Akiba: <span id="akiba">TSh 0</span></p></div>
+<div id="auth" class="card">
+<h3>Jisajili / Ingia</h3>
+<label>Jina kamili</label>
+<input id="jina" placeholder="Andika jina lako">
+<label>Namba ya simu</label>
+<input id="namba" type="tel" placeholder="Mfano 0673524797">
+<label>PIN tarakimu 4</label>
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="****">
+<button onclick="ingia()">Jisajili / Ingia</button>
+</div>
+
+<div id="app">
+<div class="card salio"><p id="karibu">Salio lako</p><b id="salio">TSh 0</b><p>Akiba: <span id="akiba">TSh 0</span></p></div>
 
 <div class="card"><h3>Weka pesa</h3>
 <input id="wekaKiasi" type="number" placeholder="Kiasi, mfano 5000">
@@ -25,52 +39,4 @@ button{width:100%;background:#008a3d;color:#fff;border:0;padding:14px;border-rad
 
 <div class="card"><h3>Tuma pesa</h3>
 <input id="tumaNamba" type="tel" placeholder="Namba ya mpokeaji">
-<input id="tumaKiasi" type="number" placeholder="Kiasi">
-<button onclick="tuma()">Tuma Pesa</button></div>
-
-<div class="card"><h3>Nunua bando</h3>
-<select id="bando">
-<option value="1000">1GB - TSh 1,000</option>
-<option value="2000">2GB - TSh 2,000</option>
-<option value="5000">5GB - TSh 5,000</option>
-</select>
-<button onclick="nunua()">Nunua Bando</button></div>
-
-<div class="card"><h3>Akiba</h3>
-<input id="akibaKiasi" type="number" placeholder="Kiasi cha kuweka akiba">
-<button onclick="wekaAkiba()">Weka Akiba</button></div>
-
-<script>
-var salio=Number(localStorage.getItem('fanySalio')||0);
-var akiba=Number(localStorage.getItem('fanyAkiba')||0);
-function onyesha(){
- document.getElementById('salio').innerText='TSh '+salio.toLocaleString();
- document.getElementById('akiba').innerText='TSh '+akiba.toLocaleString();
- localStorage.setItem('fanySalio',salio);
- localStorage.setItem('fanyAkiba',akiba);
-}
-function sema(t){document.getElementById('msg').innerText=t}
-function weka(){
- var k=Number(document.getElementById('wekaKiasi').value);
- if(k<=0)return sema('Andika kiasi kwanza');
- salio+=k;onyesha();sema('Umeweka TSh '+k.toLocaleString()+' kwa mafanikio');
-}
-function tuma(){
- var n=document.getElementById('tumaNamba').value;
- var k=Number(document.getElementById('tumaKiasi').value);
- if(n.length<10)return sema('Andika namba sahihi ya mpokeaji');
- if(k<=0||k>salio)return sema('Salio halitoshi au kiasi si sahihi');
- salio-=k;onyesha();sema('Umetuma TSh '+k.toLocaleString()+' kwenda '+n);
-}
-function nunua(){
- var k=Number(document.getElementById('bando').value);
- if(k>salio)return sema('Salio halitoshi, weka pesa kwanza');
- salio-=k;onyesha();sema('Bando limenunuliwa kwa TSh '+k.toLocaleString());
-}
-function wekaAkiba(){
- var k=Number(document.getElementById('akibaKiasi').value);
- if(k<=0||k>salio)return sema('Salio halitoshi au kiasi si sahihi');
- salio-=k;akiba+=k;onyesha();sema('Umeweka akiba TSh '+k.toLocaleString());
-}
-onyesha();
-</script></body></html>
+<input id="tumaKiasi" type="
