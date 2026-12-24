@@ -56,7 +56,18 @@ button{background:#22c55e;color:#fff;font-weight:bold}
 <select id="kifurushiBili"></select>
 <button onclick="lipaBili()">Lipa Bili</button></div>
 <div id="weka" class="hidden"><h3>Weka Pesa</h3>
-<select id="chanzo"><option>Kutoka M-Pesa</option><option>Kutoka Tigo Pesa</option><option>Kutoka Benki</option></select>
+<label>Pesa inatoka wapi?</label>
+<select id="chanzo" onchange="badiliChanzo()">
+<option>M-Pesa</option><option>Tigo Pesa</option><option>Airtel Money</option><option>Halopesa</option><option>Benki</option>
+</select>
+<div id="benkiBox" class="hidden">
+<label>Chagua Benki</label>
+<select id="benki"><option>NMB</option><option>CRDB</option><option>NBC</option><option>Equity</option><option>Absa</option><option>Stanbic</option></select>
+</div>
+<label id="leboNamba">Namba ya simu</label>
+<input id="nambaChanzo" placeholder="Mfano 0712345678" oninput="tafutaChanzo()">
+<div id="jinaChanzo" class="yellow"></div>
+<input id="jinaChanzoMpya" placeholder="Kama haijasajiliwa, andika jina la mwenye akaunti">
 <input id="kiasiWeka" type="number" placeholder="Kiasi">
 <button onclick="wekaPesa()">Weka Pesa</button></div>
 <div id="toa" class="hidden"><h3>Toa Pesa</h3>
@@ -75,10 +86,10 @@ button{background:#22c55e;color:#fff;font-weight:bold}
 let salio=Number(localStorage.getItem('salio'))||25000;
 let akiba=Number(localStorage.getItem('akiba'))||0;
 let majina=JSON.parse(localStorage.getItem('majina')||'{}');
-Object.assign(majina,{"0712345678":"JUMA MWAKALINGA","0788123456":"GEORGE OSCAR"});
+Object.assign(majina,{"0712345678":"JUMA MWAKALINGA","0788123456":"GEORGE OSCAR","1234567890":"GEORGE OSCAR"});
 let historia=JSON.parse(localStorage.getItem('historia')||'[]');
 let vif={"DStv":[["Bomba 12000",12000],["Shangwe 23000",23000]],"Azam TV":[["Lite 12000",12000],["Pure 25000",25000]],"Maji":[["5000",5000],["10000",10000]],"Startimes":[["Nyota 10000",10000],["Mambo 18000",18000]]};
-function sasisha(){salioEl=document.getElementById('salio');salioEl.innerText=salio.toLocaleString();document.getElementById('akiba').innerText=akiba.toLocaleString();document.getElementById('akiba2').innerText=akiba.toLocaleString();document.getElementById('historia').innerHTML=historia.length?historia.join('<br><br>'):'Hakuna muamala';localStorage.setItem('salio',salio);localStorage.setItem('akiba',akiba);localStorage.setItem('historia',JSON.stringify(historia));localStorage.setItem('majina',JSON.stringify(majina));}
+function sasisha(){document.getElementById('salio').innerText=salio.toLocaleString();document.getElementById('akiba').innerText=akiba.toLocaleString();document.getElementById('akiba2').innerText=akiba.toLocaleString();document.getElementById('historia').innerHTML=historia.length?historia.join('<br><br>'):'Hakuna muamala';localStorage.setItem('salio',salio);localStorage.setItem('akiba',akiba);localStorage.setItem('historia',JSON.stringify(historia));localStorage.setItem('majina',JSON.stringify(majina));}
 function pinOk(){let p=document.getElementById('pinInput').value;if(p!=='1234'){alert('PIN si sahihi, weka 1234');return false;}document.getElementById('pinInput').value='';return true;}
 function onyesha(id){['tuma','bando','luku','bili','weka','toa','akibaSec'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
 function tafutaJina(){let n=document.getElementById('namba').value.trim();document.getElementById('jina').innerText=majina[n]?'✅ '+majina[n]:'';}
@@ -86,13 +97,8 @@ function tafutaMita(){document.getElementById('jinaMita').innerText=document.get
 function tafutaBili(){document.getElementById('jinaBili').innerText=document.getElementById('nambaBili').value.trim()=='1234567890'?'✅ GEORGE OSCAR':'';}
 function tafutaWakala(){document.getElementById('jinaWakala').innerText=document.getElementById('nambaWakala').value.trim()=='123456'?'✅ DUKA LA JUMA - MBEYA':'';}
 function badiliBili(){let a=document.getElementById('ainaBili').value,s=document.getElementById('kifurushiBili');s.innerHTML='';vif[a].forEach(v=>{let o=document.createElement('option');o.text=v[0];o.value=v[1];s.add(o);});}
-function tumaPesa(){let n=document.getElementById('namba').value.trim(),k=+document.getElementById('kiasi').value;if(n.length<10||k<=0||k>salio)return alert('Angalia namba/kiasi/salio');if(!majina[n]){let j=document.getElementById('jinaMpya').value.trim();if(!j)return alert('Andika jina');majina[n]=j.toUpperCase();}if(!pinOk())return;salio-=k;historia.unshift('💸 Tsh '+k.toLocaleString()+' kwenda '+majina[n]);sasisha();alert('✅ Imefanikiwa');}
-function nunuaBando(){let n=document.getElementById('nambaBando').value.trim(),c=document.getElementById('kifurushi'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba/salio');if(!pinOk())return;salio-=bei;historia.unshift('📱 Bando '+document.getElementById('mtandao').value+' '+c.options[c.selectedIndex].text);sasisha();alert('✅ Bando limefanikiwa');}
-function lipaLuku(){let m=document.getElementById('mita').value.trim(),k=+document.getElementById('kiasiLuku').value;if(m.length<11||k<=0||k>salio)return alert('Angalia mita/kiasi');if(!pinOk())return;let t='';for(let i=0;i<5;i++)t+=Math.floor(1000+Math.random()*9000)+(i<4?'-':'');salio-=k;historia.unshift('💡 LUKU '+k.toLocaleString()+' Token '+t);sasisha();document.getElementById('tokenBox').innerHTML='<div class="token">'+t+'</div>';alert('✅ LUKU '+t);}
-function lipaBili(){let n=document.getElementById('nambaBili').value.trim(),c=document.getElementById('kifurushiBili'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba/salio');if(!pinOk())return;salio-=bei;historia.unshift('🧾 '+document.getElementById('ainaBili').value+' '+c.options[c.selectedIndex].text);sasisha();alert('✅ Bili imelipwa');}
-function wekaPesa(){let k=+document.getElementById('kiasiWeka').value;if(k<=0)return alert('Weka kiasi');if(!pinOk())return;salio+=k;historia.unshift('➕ Umeweka '+k.toLocaleString());sasisha();alert('✅ Umeweka');}
-function toaPesa(){let k=+document.getElementById('kiasiToa').value,ada=Math.max(200,Math.ceil(k*0.01/100)*100);if(k<=0||k+ada>salio)return alert('Angalia kiasi/salio');if(!pinOk())return;let code=Math.floor(100000+Math.random()*900000);salio-=(k+ada);historia.unshift('➖ Umtoa '+k.toLocaleString()+' Code '+code);sasisha();document.getElementById('codeBox').innerHTML='<div class="token">'+code+'</div>';alert('✅ Code '+code);}
-function wekaAkiba(){let k=+document.getElementById('kiasiAkiba').value;if(k<=0||k>salio)return alert('Angalia kiasi/salio');if(!pinOk())return;salio-=k;akiba+=k;historia.unshift('🏦 Akiba +'+k.toLocaleString());sasisha();alert('✅ Akiba imeongezeka');}
-function toaAkiba(){let k=+document.getElementById('kiasiAkiba').value;if(k<=0||k>akiba)return alert('Akiba haitoshi');if(!pinOk())return;akiba-=k;salio+=k;historia.unshift('🏦 Akiba -'+k.toLocaleString());sasisha();alert('✅ Umetoa akiba');}
-badiliBili();sasisha();
-</script></body></html>
+function badiliChanzo(){let c=document.getElementById('chanzo').value,b=document.getElementById('benkiBox'),l=document.getElementById('leboNamba'),n=document.getElementById('nambaChanzo');if(c=='Benki'){b.classList.remove('hidden');l.innerText='Namba ya akaunti ya benki';n.placeholder='Mfano 1234567890';}else{b.classList.add('hidden');l.innerText='Namba ya simu ya '+c;n.placeholder='Mfano 0712345678';}tafutaChanzo();}
+function tafutaChanzo(){let n=document.getElementById('nambaChanzo').value.trim();document.getElementById('jinaChanzo').innerText=majina[n]?'✅ '+majina[n]:'';}
+function tumaPesa(){let n=document.getElementById('namba').value.trim(),k=+document.getElementById('kiasi').value;if(n.length<10||k<=0||k>salio)return alert('Angalia namba/kiasi/salio');if(!majina[n]){let j=document.getElementById('jinaMpya').value.trim();if(!j)return alert('Andika jina');majina[n]=j.toUpperCase();}if(!pinOk())return;salio-=k;historia.unshift('💸 Tsh '+k.toLocaleString()+' kwenda '+majina[n]+' ('+n+')');sasisha();alert('✅ Imefanikiwa');}
+function nunuaBando(){let n=document.getElementById('nambaBando').value.trim(),c=document.getElementById('kifurushi'),bei=+c.value;if(n.length<10||bei>salio)return alert('Angalia namba/salio');if(!pinOk())return;salio-=bei;historia.unshift('📱 Bando '+document.getElementById('mtandao').value+' '+c.options[c.selectedIndex].text+' kwenda '+n);sasisha();alert('✅ Bando limefanikiwa');}
+function lipaLuku(){let m=document.getElementById('mita').value.trim(),k=+document.getElementById('kiasiLuku').value;if(m.length
