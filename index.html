@@ -8,17 +8,28 @@ h1{color:#3b82f6;text-align:center}
 input,select{width:100%;padding:14px;border:2px solid #2563eb;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0;background:#000;color:#fff}
 button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
 #msg{background:#dc2626;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
-#app,#sehemu{display:none}.toka{background:#dc2626}
+#app,#sehemu,#ingiaBox{display:none}.toka{background:#dc2626}
+.tab{display:flex;gap:8px}.tab button{background:#1e3a8a}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
 .faili{background:#111827;border:2px solid #2563eb;padding:14px 4px;font-size:13px}
 .faili span{display:block;font-size:30px;margin-bottom:6px}
 </style></head><body><h1>FANY TZ</h1>
-<div id="msg">Jisajili au ingia</div>
+<div id="msg">Jisajili kwanza, kisha ingia</div>
 <div id="auth" class="card">
-<input id="jina" placeholder="Jina kamili">
-<input id="namba" placeholder="Namba ya simu">
-<input id="pin" type="password" placeholder="PIN">
-<button id="btnIngia">Jisajili / Ingia</button></div>
+<div class="tab">
+<button onclick="onyeshaAuth(1)">Jisajili</button>
+<button onclick="onyeshaAuth(2)">Ingia</button></div>
+<div id="sajiliBox">
+<input id="sJina" placeholder="Jina kamili">
+<input id="sNamba" placeholder="Namba ya simu">
+<input id="sPin" type="password" placeholder="Tengeneza PIN">
+<input id="sPin2" type="password" placeholder="Rudia PIN">
+<button onclick="sajili()">Jisajili</button></div>
+<div id="ingiaBox">
+<input id="iNamba" placeholder="Namba ya simu">
+<input id="iPin" type="password" placeholder="PIN yako">
+<button onclick="ingia()">Ingia</button></div>
+</div>
 <div id="app">
 <div class="card salio"><p id="karibu"></p><b id="salio">TSh 0</b>
 <p>Akiba: <span id="akiba">TSh 0</span></p></div>
@@ -28,7 +39,7 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 <button class="toka" onclick="funga()">Rudi Nyuma</button></div>
 <button class="toka" onclick="location.reload()">Toka</button></div>
 <script>
-var salio=0,akiba=0,huduma="";
+var salio=0,akiba=0,huduma="",mtumiaji=null;
 var M="Vodacom M-Pesa/Tigo Pesa/Airtel Money/Halotel HaloPesa";
 var H=[
 ["Weka pesa","💰","Weka kwenye FANY TZ kupitia:"+M+"/Wakala/Benki"],
@@ -50,4 +61,4 @@ var H=[
 ["Tiketi","🎟️","Safari:Mbeya-Dar - 15000/Mbeya-Mwanza - 25000/Dar-Mwanza - 35000","Tarehe"],
 ["Ada shule","🎓","Ngazi:Msingi/Sekondari/Chuo","Jina la shule"],
 ["Michango","🤝","Aina:Harusi/Msiba/Kanisa/Msikiti","Mpokeaji"],
-["Nje ya nchi","
+["Nje ya nchi","✈️","Nchi:Kenya/Uganda/Rwanda/Zambia","Namba ya mpokeaji"],
