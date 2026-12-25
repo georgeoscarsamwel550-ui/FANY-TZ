@@ -28,10 +28,12 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;backgrou
 <button class="red" onclick="hist=[];localStorage.fanyHist='[]';onyesha()">🗑️ Futa historia</button>
 <button onclick="settings.style.display='none'">Funga</button></div>
 <div id="auth" class="c"><input id="jina" placeholder="Jina kamili">
-<input placeholder="Namba ya simu"><input type="password" placeholder="PIN">
+<input placeholder="Namba ya simu"><input id="pin" type="password" placeholder="PIN">
 <button onclick="ingia()">Jisajili / Ingia</button></div>
 <div id="app"><div class="c" style="text-align:center"><p id="karibu"></p>
-<b id="salio" style="font-size:30px"></b><p>Akiba: <span id="akiba"></span></p></div>
+<p id="akaunti"></p><b id="salio" style="font-size:30px"></b>
+<p>Akiba: <span id="akiba"></span></p></div>
+<input id="tafuta" placeholder="🔍 Tafuta huduma, mfano bando" oninput="tafutaHuduma(this.value)">
 <div class="c"><h3>🧾 Historia</h3><div id="historia"></div></div>
 <div id="makundi"></div>
 <div class="c" id="sehemu"><h3 id="jh"></h3><div id="vip"></div>
@@ -61,17 +63,24 @@ var C=[["💵 Kifedha","#14532d",[0,1,2,6,15,20,10,12,23]],
 ["📶 Mawasiliano","#1e3a8a",[4,5]],["🚌 Usafiri","#713f12",[8,16,19]]];
 function sema(t){msg.innerText=t}
 function rangi(c){document.body.style.background="linear-gradient(135deg,#000,"+c+")";localStorage.fanyRangi=c}
+function tafutaHuduma(q){q=q.toLowerCase();var b=document.querySelectorAll(".f");
+for(var i=0;i<b.length;i++)b[i].style.display=b[i].innerText.toLowerCase().indexOf(q)>-1?"block":"none";}
 function onyesha(){localStorage.fanySalio=salio;localStorage.fanyAkiba=akiba;
 salioEl.innerText=fichwa?"TSh ****":"TSh "+salio.toLocaleString();
 akibaEl.innerText="TSh "+akiba.toLocaleString();
 historia.innerHTML=hist.length?hist.slice(0,5).join("<br>"):"Hakuna muamala";}
 var msg=document.getElementById("msg"),salioEl=document.getElementById("salio"),akibaEl=document.getElementById("akiba");
-function fungua(j){auth.style.display="none";app.style.display="block";karibu.innerText="Karibu "+j;var g="";
+function fungua(j){auth.style.display="none";app.style.display="block";karibu.innerText="Karibu "+j;
+if(!localStorage.fanyAkaunti)localStorage.fanyAkaunti="FTZ-"+Math.floor(100000+Math.random()*900000);
+akaunti.innerText="Akaunti: "+localStorage.fanyAkaunti;var g="";
 for(var a=0;a<C.length;a++){g+="<div class=kichwa style=background:"+C[a][1]+">"+C[a][0]+"</div><div class=g>";
 for(var b=0;b<C[a][2].length;b++){var i=C[a][2][b];
 g+="<button class=f onclick=chagua("+i+")><span>"+H[i][1]+"</span>"+H[i][0]+"</button>";}g+="</div>";}
 makundi.innerHTML=g;onyesha();sema("Umeingia");}
-function ingia(){var j=jina.value||"Mteja";localStorage.fanyJina=j;fungua(j)}
+function ingia(){if(!pin.value)return sema("Andika PIN");
+if(localStorage.fanyPin&&localStorage.fanyPin!=pin.value)return sema("PIN si sahihi");
+localStorage.fanyPin=pin.value;var j=jina.value||localStorage.fanyJina||"Mteja";
+localStorage.fanyJina=j;fungua(j);}
 function bei(s){var b=s.value.split(" - ")[1];if(b)kiasi.value=b}
 function chagua(i){huduma=H[i][0];jh.innerText=H[i][1]+" "+huduma;var v="";
 for(var j=2;j<H[i].length;j++){var f=H[i][j];
@@ -85,8 +94,10 @@ function funga(){sehemu.style.display="none";makundi.style.display="block"}
 function lipa(){var k=+kiasi.value;if(k<=0)return sema("Andika kiasi");
 if(huduma=="Weka pesa"||huduma=="Mkopo")salio+=k;
 else{if(k>salio)return sema("Salio halitoshi");salio-=k;if(huduma=="Akiba")akiba+=k;}
-hist.unshift(huduma+": TSh "+k.toLocaleString());localStorage.fanyHist=JSON.stringify(hist);
-onyesha();sema(huduma+" imekamilika");funga();}
+var risiti="TXN"+Math.floor(10000000+Math.random()*90000000);
+hist.unshift(risiti+" "+huduma+": TSh "+k.toLocaleString());
+localStorage.fanyHist=JSON.stringify(hist);onyesha();
+sema("🧾 Risiti "+risiti+": "+huduma+" TSh "+k.toLocaleString()+" imekamilika");funga();}
 if(localStorage.fanyRangi)rangi(localStorage.fanyRangi);
-if(localStorage.fanyJina)fungua(localStorage.fanyJina);
+if(localStorage.fanyJina)sema("Andika PIN yako kuingia");
 </script></body></html>
