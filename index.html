@@ -1,27 +1,28 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FANY TZ</title><style>
-body{font-family:Arial;background:linear-gradient(135deg,#000,#1e3a8a);color:#fff;padding:16px;margin:0}
+body{font-family:Arial;color:#fff;padding:16px;margin:0;min-height:100vh;
+background:linear-gradient(rgba(0,0,40,.82),rgba(0,0,40,.82)),url(https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800) center/cover fixed}
 h1{color:#93c5fd;text-align:center}
 #setBtn{position:fixed;top:12px;left:12px;width:auto;padding:10px 15px;border-radius:50px;background:rgba(255,255,255,.2);border:1px solid #fff}
 #settings,#app,#sehemu,#arifa{display:none}
 .kichwa{padding:11px;border-radius:10px;margin:18px 0 9px;font-weight:bold}
-.c{background:rgba(255,255,255,.1);border:2px solid #2563eb;border-radius:16px;padding:16px;margin:12px 0}
+.c{background:rgba(0,0,30,.55);border:2px solid #2563eb;border-radius:16px;padding:16px;margin:12px 0}
 input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #2563eb;border-radius:10px;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
 button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold}
 #msg{background:#dc2626;padding:12px;border-radius:10px;text-align:center;font-weight:bold;margin-top:45px}
 #arifa{background:#16a34a;padding:14px;border-radius:12px;text-align:center;font-weight:bold;margin:10px 0}
 .av{width:64px;height:64px;border-radius:50%;background:#2563eb;font-size:32px;font-weight:bold;line-height:64px;margin:auto;text-align:center}
 .red{background:#dc2626}.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
-.f{background:rgba(255,255,255,.12);border:2px solid #2563eb;font-size:13px;padding:13px 3px}
+.f{background:rgba(0,0,30,.6);border:2px solid #2563eb;font-size:13px;padding:13px 3px}
 .f span{display:block;font-size:28px}
 </style></head><body>
 <button id="setBtn" onclick="settings.style.display=settings.style.display=='block'?'none':'block'">⚙️</button>
 <h1>FANY TZ</h1><div id="msg"></div><div id="arifa"></div>
 <div id="settings" class="c"><h3>⚙️ Settings</h3>
-<select onchange="rangi(this.value)"><option value="#1e3a8a">Blue/Bluu</option>
-<option value="#14532d">Green/Kijani</option><option value="#7f1d1d">Red/Nyekundu</option>
-<option value="#713f12">Gold/Dhahabu</option><option value="#581c87">Purple/Zambarau</option></select>
+<select onchange="rangi(this.value)"><option value="0,0,40">Blue/Bluu</option>
+<option value="0,60,20">Green/Kijani</option><option value="80,0,0">Red/Nyekundu</option>
+<option value="80,50,0">Gold/Dhahabu</option><option value="50,0,80">Purple/Zambarau</option></select>
 <select id="lughaSel" onchange="lugha(this.value)">
 <option value="sw">Kiswahili</option><option value="en">English</option>
 <option value="fr">Français</option><option value="ar">العربية</option><option value="zh">中文</option></select>
@@ -54,8 +55,8 @@ function t(i){return T[L].split("|")[i]}
 var M="Vodacom/Tigo/Airtel/Halotel";
 var H=[["Weka pesa","💰","Kupitia:"+M],["Toa pesa","💸","Kupitia:Wakala/ATM"],
 ["Tuma pesa","📤","Kwenda:"+M,"Mpokeaji"],["Lipa bili","🧾","Bili:Maji/Umeme/DStv","Namba"],
-["Bando","📶","Mtandao:"+M,"Kifurushi:1GB - 1000/5GB - 7000"],
-["WiFi","🌐","Aina:Nyumbani/Fiber","Kifurushi:Mwezi - 30000/Mwaka - 300000"],
+["Bando","📶","Mtandao:"+M,"Kifurushi:1GB - 1000/5GB - 7000/10GB - 15000","Namba ya kumnunulia"],
+["WiFi","🌐","Aina:Nyumbani/Fiber","Kifurushi:Mwezi - 30000/Mwaka - 300000","Namba ya kumnunulia / Jina la WiFi"],
 ["Mkopo","🏧","Mkopo:Mdogo - 50000/Mkubwa - 1000000"],["Chakula","🍔","Chakula:Wali - 6000/Chips - 5000"],
 ["Usafiri","🛵","Aina:Bodaboda - 2000/Teksi - 10000","Kutoka","Kwenda"],
 ["Duka","🛒","Bidhaa:Sukari - 3500/Mchele - 3000"],["Badili fedha","💱","Kwenda:Dola/Kenya/Euro"],
@@ -71,11 +72,11 @@ var C=[["💵 Kifedha","#14532d",[0,1,2,6,15,20,10,12,23]],
 ["🧾 Malipo","#7f1d1d",[3,17,21,18,14,13,9,7,11,22,24]],
 ["📶 Mawasiliano","#1e3a8a",[4,5]],["🚌 Usafiri","#713f12",[8,16,19]]];
 function sema(x){msg.innerText=x}
-function sahau(){localStorage.removeItem("fanyPin");localStorage.removeItem("fanySimu");sema("Sasa andika namba na PIN mpya, kisha Ingia");}
+function sahau(){localStorage.removeItem("fanyPin");localStorage.removeItem("fanySimu");sema("Andika namba na PIN mpya, kisha Ingia");}
 function arifu(x){arifa.innerText="🔔 "+x;arifa.style.display="block";
 setTimeout(function(){arifa.style.display="none"},4000);}
 function jh2(i){return L=="sw"?H[i][0]:E[i]}
-function rangi(c){document.body.style.background="linear-gradient(135deg,#000,"+c+")";localStorage.fanyRangi=c}
+function rangi(c){document.body.style.background="linear-gradient(rgba("+c+",.82),rgba("+c+",.82)),url(https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800) center/cover fixed";localStorage.fanyRangi2=c;}
 function lugha(x){L=x;localStorage.fanyLugha=x;weka();
 if(app.style.display=="block")fungua(localStorage.fanyJina);}
 function weka(){lughaSel.value=L;fichaBtn.innerText=t(1);futaBtn.innerText=t(2);
@@ -122,7 +123,7 @@ var r="TXN"+Math.floor(10000000+Math.random()*90000000);
 hist.unshift(r+" "+huduma+": TSh "+k.toLocaleString());
 localStorage.fanyHist=JSON.stringify(hist);onyesha();
 var x=t(20)+r+": "+huduma+" TSh "+k.toLocaleString()+t(19);sema(x);arifu(x);funga();}
-if(localStorage.fanyRangi)rangi(localStorage.fanyRangi);
+if(localStorage.fanyRangi2)rangi(localStorage.fanyRangi2);
 jina.value=localStorage.fanyJina||"";simu.value=localStorage.fanySimu||"";
 if(localStorage.fanyJina)juu.innerHTML="<div class=av>"+localStorage.fanyJina.charAt(0).toUpperCase()+"</div><p style=text-align:center>"+localStorage.fanyJina+"</p>";
 weka();
