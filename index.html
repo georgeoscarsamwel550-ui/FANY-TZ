@@ -4,7 +4,7 @@
 <title>FANY TZ</title>
 <style>
 body{font-family:Arial;background:#000;color:#fff;margin:0;padding:16px}
-h1{color:#3b82f6;text-align:center}h3{color:#60a5fa}
+h1{color:#3b82f6;text-align:center}
 .card{background:#111827;border:2px solid #2563eb;border-radius:16px;padding:16px;margin:14px 0}
 .salio{background:#1e3a8a;border:2px solid #dc2626;text-align:center}
 .salio b{font-size:32px}
@@ -13,56 +13,46 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 #msg{background:#dc2626;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
 #app,#sehemu{display:none}.toka{background:#dc2626}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
-.faili{background:#111827;border:2px solid #2563eb;border-radius:14px;padding:14px 4px;text-align:center;font-size:13px;font-weight:bold;color:#fff}
-.faili span{display:block;font-size:30px;margin-bottom:6px}
+.faili{background:#111827;border:2px solid #2563eb;border-radius:14px;padding:16px 4px;text-align:center;font-size:13px}
 </style></head><body>
 <h1>FANY TZ</h1>
-<div id="msg">Jisajili au ingia ili uendelee</div>
-<div id="auth" class="card"><h3>Jisajili / Ingia</h3>
+<div id="msg">Jisajili au ingia</div>
+<div id="auth" class="card">
 <input id="jina" placeholder="Jina kamili">
 <input id="namba" type="tel" placeholder="Namba ya simu">
 <input id="pin" type="password" placeholder="PIN">
-<button type="button" onclick="ingia()">Jisajili / Ingia</button></div>
-
+<button id="ingiaBtn" type="button">Jisajili / Ingia</button></div>
 <div id="app">
-<div class="card salio"><p id="karibu">Karibu</p><b id="salio">TSh 0</b>
+<div class="card salio"><p id="karibu"></p><b id="salio">TSh 0</b>
 <p>Akiba: <span id="akiba">TSh 0</span></p></div>
 <div class="grid" id="grid"></div>
 <div class="card" id="sehemu"><h3 id="hudumaJina"></h3>
 <div id="vipengele"></div>
-<button type="button" onclick="lipa()">Thibitisha</button>
-<button class="toka" type="button" onclick="funga()">Rudi Nyuma</button></div>
-<button class="toka" type="button" onclick="location.reload()">Toka</button>
+<button id="lipaBtn" type="button">Thibitisha</button>
+<button class="toka" id="rudiBtn" type="button">Rudi Nyuma</button></div>
+<button class="toka" onclick="location.reload()">Toka</button>
 </div>
 <script>
 var salio=0,akiba=0,huduma="";
-var mitandao="Vodacom M-Pesa/Tigo Pesa/Airtel Money/Halotel HaloPesa";
-var hudumaZote={
-"Weka pesa":["💰","Weka pesa kwenye akaunti yako ya FANY TZ kupitia:"+mitandao+"/Wakala FANY TZ/Benki"],
-"Toa pesa":["💸","Toa pesa kupitia:Wakala FANY TZ/ATM/Wakala wa mtandao","Namba ya wakala"],
-"Tuma pesa":["📤","Tuma kwenda:"+mitandao+"/FANY TZ","Namba ya mpokeaji"],
-"Lipa bili":["🧾","Aina ya bili:Bili ya Serikali/Bili ya Maji/Bili ya Umeme LUKU/DStv/Azam TV/StarTimes","Namba ya bili / control number"],
-"Bando":["📶","Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi cha bando:500MB kwa siku - 500/1GB kwa siku - 1000/2GB kwa wiki - 3500/5GB kwa wiki - 7000/10GB kwa mwezi - 15000/20GB kwa mwezi - 25000","Namba ya kuweka bando"],
-"WiFi":["🌐","Aina ya WiFi:WiFi ya Nyumbani/WiFi ya Ofisini/Portable MiFi/Fiber Internet","Kasi:10 Mbps/20 Mbps/50 Mbps/100 Mbps","Kifurushi cha WiFi:Mwezi 1 - 30000/Miezi 3 - 85000/Miezi 6 - 160000/Mwaka 1 - 300000","Namba ya akaunti ya WiFi"],
-"Mkopo":["🏧","Mkopo unaotaka:Mkopo Mdogo - 50000/Mkopo wa Kati - 200000/Mkopo Mkubwa - 1000000","Muda wa kulipa:Mwezi 1/Miezi 3/Miezi 6/Mwaka 1"],
-"Chakula":["🍔","Chakula:Wali na Nyama - 6000/Chips Mayai - 5000/Ugali na Samaki - 7000/Pilau - 8000/Burger - 10000","Sehemu ya kuletewa"],
-"Usafiri":["🛵","Aina ya usafiri:Bodaboda - 2000/Bajaji - 3000/Teksi - 10000","Kutoka","Kwenda"],
-"Duka":["🛒","Bidhaa:Sukari kilo 1 - 3500/Mchele kilo 1 - 3000/Unga kilo 1 - 2000/Mafuta lita 1 - 5000/Sabuni - 1500","Sehemu ya kuletewa"],
-"Kubadilisha fedha":["💱","Badilisha kwenda:Dola za Marekani/Shilingi za Kenya/Shilingi za Uganda/Pauni/Euro"],
-"Zawadi":["🎁","Zawadi:Maua - 15000/Keki - 25000/Kadi ya zawadi - 10000","Namba ya mpokeaji","Ujumbe wa zawadi"],
-"Lipa deni":["📝","Deni la:Deni la Duka/Deni la Mtu/Deni la Mkopo/Deni la Kodi","Jina la unayemlipa"],
-"QR":["📷","Jina la duka"],
-"Bima":["🛡️","Aina ya bima:Bima Ndogo - 5000/Bima ya Kati - 10000/Bima Kubwa - 20000","Jina la mgonjwa"],
-"Akiba":["🏦","Lengo:Biashara/Shule/Nyumba/Dharura"],
-"Tiketi":["🎟️","Usafiri:Basi/Ndege/Treni","Safari:Mbeya-Dar - 15000/Mbeya-Mwanza - 25000/Mbeya-Arusha - 30000/Dar-Mwanza - 35000","Tarehe ya safari"],
-"Ada shule":["🎓","Ngazi:Shule ya Msingi/Sekondari/Chuo","Jina la shule","Jina la mwanafunzi"],
-"Michango":["🤝","Aina:Harusi/Msiba/Kanisa/Msikiti","Jina la mpokeaji"],
-"Nje ya nchi":["✈️","Nchi:Kenya/Uganda/Rwanda/Zambia/Burundi","Namba ya mpokeaji"],
-"Kuwekeza":["📈","Aina:Hisa/Biashara/Kilimo"],
-"Kodi nyumba":["🏠","Mwezi:Januari/Februari/Machi/Aprili/Mei/Juni/Julai/Agosti/Septemba/Oktoba/Novemba/Desemba","Jina la mwenye nyumba"]};
-function sema(t){document.getElementById("msg").innerText=t;}
-function onyesha(){
- document.getElementById("salio").innerText="TSh "+salio.toLocaleString();
- document.getElementById("akiba").innerText="TSh "+akiba.toLocaleString();}
-function ingia(){
- var jina=document.getElementById("jina").value.trim()
+var M="Vodacom M-Pesa/Tigo Pesa/Airtel Money/Halotel HaloPesa";
+var H={
+"Weka pesa":["Weka pesa kwenye FANY TZ kupitia:"+M+"/Wakala FANY TZ/Benki"],
+"Toa pesa":["Toa pesa kupitia:Wakala FANY TZ/ATM","Namba ya wakala"],
+"Tuma pesa":["Tuma kwenda:"+M+"/FANY TZ","Namba ya mpokeaji"],
+"Lipa bili":["Aina ya bili:Bili ya Serikali/Bili ya Maji/Bili ya Umeme LUKU/DStv/Azam TV","Namba ya bili"],
+"Bando":["Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi:500MB siku - 500/1GB siku - 1000/5GB wiki - 7000/10GB mwezi - 15000","Namba ya bando"],
+"WiFi":["Aina ya WiFi:WiFi ya Nyumbani/WiFi ya Ofisini/Portable MiFi/Fiber","Kifurushi:Mwezi 1 - 30000/Miezi 3 - 85000/Miezi 6 - 160000/Mwaka 1 - 300000","Namba ya WiFi"],
+"Mkopo":["Mkopo:Mkopo Mdogo - 50000/Mkopo wa Kati - 200000/Mkopo Mkubwa - 1000000"],
+"Chakula":["Chakula:Wali na Nyama - 6000/Chips Mayai - 5000/Pilau - 8000","Sehemu ya kuletewa"],
+"Usafiri":["Usafiri:Bodaboda - 2000/Bajaji - 3000/Teksi - 10000","Kutoka","Kwenda"],
+"Duka":["Bidhaa:Sukari - 3500/Mchele - 3000/Unga - 2000/Mafuta - 5000","Sehemu ya kuletewa"],
+"Kubadilisha fedha":["Badilisha kwenda:Dola/Shilingi za Kenya/Shilingi za Uganda/Euro"],
+"Zawadi":["Zawadi:Maua - 15000/Keki - 25000/Kadi - 10000","Namba ya mpokeaji"],
+"Lipa deni":["Deni la:Duka/Mtu/Mkopo/Kodi","Jina la unayemlipa"],
+"QR":["Jina la duka"],
+"Bima":["Bima:Bima Ndogo - 5000/Bima ya Kati - 10000/Bima Kubwa - 20000","Jina la mgonjwa"],
+"Akiba":["Lengo:Biashara/Shule/Nyumba/Dharura"],
+"Tiketi":["Safari:Mbeya-Dar - 15000/Mbeya-Mwanza - 25000/Dar-Mwanza - 35000","Tarehe"],
+"Ada shule":["Ngazi:Msingi/Sekondari/Chuo","Jina la shule"],
+"Michango":["Aina:Harusi/Msiba/Kanisa/Msikiti","Jina la mpokeaji"],
+"Nje ya nchi":
