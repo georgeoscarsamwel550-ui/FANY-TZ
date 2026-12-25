@@ -2,7 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FANY TZ</title><style>
 body{font-family:Arial;background:#000;color:#fff;padding:16px;margin:0}
-h1{color:#3b82f6;text-align:center}h3{color:#60a5fa;margin:18px 0 8px}
+h1{color:#3b82f6;text-align:center}
+.kichwa{padding:11px;border-radius:10px;margin:18px 0 9px;font-weight:bold;font-size:17px}
 .c{background:#111827;border:2px solid #2563eb;border-radius:16px;padding:16px;margin:12px 0}
 input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #2563eb;border-radius:10px;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
 button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold;font-size:16px}
@@ -26,7 +27,8 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;backgrou
 <button class="red" onclick="funga()">Rudi Nyuma</button></div>
 <button class="red" onclick="toka()">Toka</button></div>
 <script>
-var salio=0,akiba=0,huduma="";
+var salio=Number(localStorage.getItem("fanySalio")||0);
+var akiba=Number(localStorage.getItem("fanyAkiba")||0),huduma="";
 var M="Vodacom M-Pesa/Tigo Pesa/Airtel Money/Halotel HaloPesa";
 var H=[["Weka pesa","💰","Kupitia:"+M+"/Wakala/Benki"],
 ["Toa pesa","💸","Kupitia:Wakala/ATM"],["Tuma pesa","📤","Kwenda:"+M+"/FANY TZ","Namba ya mpokeaji"],
@@ -46,21 +48,24 @@ var H=[["Weka pesa","💰","Kupitia:"+M+"/Wakala/Benki"],
 ["Michango","🤝","Aina:Harusi/Msiba/Kanisa/Msikiti"],
 ["Nje ya nchi","✈️","Nchi:Kenya/Uganda/Rwanda/Zambia"],
 ["Kuwekeza","📈","Aina:Hisa/Biashara/Kilimo"],["Kodi nyumba","🏠","Mwezi:Januari/Februari/Machi/Aprili"]];
-var C=[["💵 Huduma za Kifedha",[0,1,2,6,15,20,10,12]],
-["🧾 Malipo, Bili na Serikali",[3,17,21,18,14,13,9,7,11]],
-["📶 Mawasiliano",[4,5]],
-["🚌 Usafiri",[8,16,19]]];
+var C=[["💵 Huduma za Kifedha","#14532d",[0,1,2,6,15,20,10,12]],
+["🧾 Malipo, Bili na Serikali","#7f1d1d",[3,17,21,18,14,13,9,7,11]],
+["📶 Mawasiliano","#1e3a8a",[4,5]],
+["🚌 Usafiri","#713f12",[8,16,19]]];
 function sema(t){msg.innerText=t}
-function onyesha(){salioEl.innerText="TSh "+salio.toLocaleString();akibaEl.innerText="TSh "+akiba.toLocaleString()}
+function onyesha(){
+localStorage.setItem("fanySalio",salio);localStorage.setItem("fanyAkiba",akiba);
+salioEl.innerText="TSh "+salio.toLocaleString();akibaEl.innerText="TSh "+akiba.toLocaleString();}
 var msg=document.getElementById("msg"),salioEl=document.getElementById("salio"),akibaEl=document.getElementById("akiba");
 function fungua(j){
 auth.style.display="none";app.style.display="block";karibu.innerText="Karibu "+j;
 var g="";
-for(var a=0;a<C.length;a++){g+="<h3>"+C[a][0]+"</h3><div class=g>";
-for(var b=0;b<C[a][1].length;b++){var i=C[a][1][b];
-g+="<button class=f onclick=chagua("+i+")><span>"+H[i][1]+"</span>"+H[i][0]+"</button>";}
+for(var a=0;a<C.length;a++){
+g+="<div class=kichwa style='background:"+C[a][1]+"'>"+C[a][0]+"</div><div class=g>";
+for(var b=0;b<C[a][2].length;b++){var i=C[a][2][b];
+g+="<button class=f style='border-color:"+C[a][1]+"' onclick=chagua("+i+")><span>"+H[i][1]+"</span>"+H[i][0]+"</button>";}
 g+="</div>";}
-makundi.innerHTML=g;onyesha();sema("Umeingia, hutoulizwa tena");}
+makundi.innerHTML=g;onyesha();sema("Umeingia, salio limehifadhiwa");}
 function ingia(){
 var j=document.getElementById("jina").value||"Mteja";
 localStorage.setItem("fanyJina",j);fungua(j);}
