@@ -1,117 +1,35 @@
-<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8">
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FANY TZ</title><style>
-body{font-family:Arial;background:#000;color:#fff;margin:0;padding:16px}
+body{font-family:Arial;background:#000;color:#fff;padding:16px;margin:0}
 h1{color:#3b82f6;text-align:center}
-.card{background:#111827;border:2px solid #2563eb;border-radius:16px;padding:16px;margin:14px 0}
-.salio{background:#1e3a8a;border-color:#dc2626;text-align:center}.salio b{font-size:32px}
-input,select{width:100%;padding:14px;border:2px solid #2563eb;border-radius:10px;font-size:16px;box-sizing:border-box;margin:7px 0;background:#000;color:#fff}
-button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
+.c{background:#111827;border:2px solid #2563eb;border-radius:16px;padding:16px;margin:12px 0}
+input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #2563eb;border-radius:10px;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold;font-size:16px}
 #msg{background:#dc2626;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
-#app,#sehemu,#ingiaBox{display:none}.toka{background:#dc2626}
-.tab{display:flex;gap:8px}.tab button{background:#1e3a8a}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
-.faili{background:#111827;border:2px solid #2563eb;padding:14px 4px;font-size:13px}
-.faili span{display:block;font-size:30px;margin-bottom:6px}
-</style></head><body><h1>FANY TZ</h1>
-<div id="msg">Jisajili mara moja tu</div>
-<div id="auth" class="card">
-<div class="tab">
-<button onclick="onyeshaAuth(1)">Jisajili</button>
-<button onclick="onyeshaAuth(2)">Ingia</button></div>
-<div id="sajiliBox">
-<input id="sJina" placeholder="Jina kamili">
-<input id="sNamba" placeholder="Namba ya simu">
-<input id="sPin" type="password" placeholder="Tengeneza PIN">
-<input id="sPin2" type="password" placeholder="Rudia PIN">
-<button onclick="sajili()">Jisajili na Ingia</button></div>
-<div id="ingiaBox">
-<input id="iNamba" placeholder="Namba ya simu">
-<input id="iPin" type="password" placeholder="PIN yako">
-<button onclick="ingia()">Ingia</button></div>
-</div>
+#app,#sehemu{display:none}.red{background:#dc2626}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.f{background:#111827;border:2px solid #2563eb;font-size:13px;padding:13px 3px}
+.f span{display:block;font-size:28px}
+</style></head><body><h1>FANY TZ</h1><div id="msg">Jisajili mara moja tu</div>
+<div id="auth" class="c">
+<input id="jina" placeholder="Jina kamili">
+<input id="namba" placeholder="Namba ya simu">
+<input id="pin" type="password" placeholder="PIN">
+<button onclick="ingia()">Jisajili / Ingia</button></div>
 <div id="app">
-<div class="card salio"><p id="karibu"></p><b id="salio">TSh 0</b>
-<p>Akiba: <span id="akiba">TSh 0</span></p></div>
-<div class="grid" id="grid"></div>
-<div class="card" id="sehemu"><h3 id="jinaHuduma"></h3><div id="vip"></div>
+<div class="c" style="text-align:center;background:#1e3a8a"><p id="karibu"></p>
+<b id="salio" style="font-size:30px">TSh 0</b><p>Akiba: <span id="akiba">TSh 0</span></p></div>
+<div class="g" id="grid"></div>
+<div class="c" id="sehemu"><h3 id="jh"></h3><div id="vip"></div>
 <button onclick="lipa()">Thibitisha</button>
-<button class="toka" onclick="funga()">Rudi Nyuma</button></div>
-<button class="toka" onclick="toka()">Toka</button></div>
+<button class="red" onclick="funga()">Rudi Nyuma</button></div>
+<button class="red" onclick="toka()">Toka</button></div>
 <script>
-var salio=0,akiba=0,huduma="",mtumiaji=null;
+var salio=0,akiba=0,huduma="";
 var M="Vodacom M-Pesa/Tigo Pesa/Airtel Money/Halotel HaloPesa";
-var H=[
-["Weka pesa","💰","Weka kwenye FANY TZ kupitia:"+M+"/Wakala/Benki"],
-["Toa pesa","💸","Toa kupitia:Wakala FANY TZ/ATM","Namba ya wakala"],
-["Tuma pesa","📤","Tuma kwenda:"+M+"/FANY TZ","Namba ya mpokeaji"],
-["Lipa bili","🧾","Aina:Bili ya Serikali/Bili ya Maji/Umeme LUKU/DStv/Azam TV","Namba ya bili"],
-["Bando","📶","Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi:500MB siku - 500/1GB siku - 1000/5GB wiki - 7000/10GB mwezi - 15000","Namba ya bando"],
-["WiFi","🌐","Aina:Ya Nyumbani/Ya Ofisini/MiFi/Fiber","Kifurushi:Mwezi 1 - 30000/Miezi 3 - 85000/Miezi 6 - 160000/Mwaka 1 - 300000","Namba ya WiFi"],
-["Mkopo","🏧","Mkopo:Mdogo - 50000/Wa Kati - 200000/Mkubwa - 1000000"],
-["Chakula","🍔","Chakula:Wali Nyama - 6000/Chips Mayai - 5000/Pilau - 8000","Sehemu ya kuletewa"],
-["Usafiri","🛵","Aina:Bodaboda - 2000/Bajaji - 3000/Teksi - 10000","Kutoka","Kwenda"],
-["Duka","🛒","Bidhaa:Sukari - 3500/Mchele - 3000/Unga - 2000/Mafuta - 5000","Sehemu ya kuletewa"],
-["Badili fedha","💱","Kwenda:Dola/Shilingi Kenya/Shilingi Uganda/Euro"],
-["Zawadi","🎁","Zawadi:Maua - 15000/Keki - 25000","Namba ya mpokeaji"],
-["Lipa deni","📝","Deni:La Duka/La Mtu/La Mkopo/La Kodi","Jina la unayemlipa"],
-["QR","📷","Jina la duka"],
-["Bima","🛡️","Bima:Ndogo - 5000/Kati - 10000/Kubwa - 20000","Jina la mgonjwa"],
-["Akiba","🏦","Lengo:Biashara/Shule/Nyumba/Dharura"],
-["Tiketi","🎟️","Safari:Mbeya-Dar - 15000/Mbeya-Mwanza - 25000/Dar-Mwanza - 35000","Tarehe"],
-["Ada shule","🎓","Ngazi:Msingi/Sekondari/Chuo","Jina la shule"],
-["Michango","🤝","Aina:Harusi/Msiba/Kanisa/Msikiti","Mpokeaji"],
-["Nje ya nchi","✈️","Nchi:Kenya/Uganda/Rwanda/Zambia","Namba ya mpokeaji"],
-["Kuwekeza","📈","Aina:Hisa/Biashara/Kilimo"],
-["Kodi nyumba","🏠","Mwezi:Januari/Februari/Machi/Aprili/Mei/Juni","Mwenye nyumba"]];
-function sema(t){document.getElementById("msg").innerText=t}
-function onyeshaAuth(n){
-document.getElementById("sajiliBox").style.display=n==1?"block":"none";
-document.getElementById("ingiaBox").style.display=n==2?"block":"none";}
-function sajili(){
-var j=document.getElementById("sJina").value,n=document.getElementById("sNamba").value,
-p=document.getElementById("sPin").value,p2=document.getElementById("sPin2").value;
-if(!j||!n||!p)return sema("Jaza sehemu zote");
-if(p!=p2)return sema("PIN hazifanani, rudia tena");
-mtumiaji={jina:j,namba:n,pin:p};
-localStorage.setItem("fanyMtumiaji",JSON.stringify(mtumiaji));
-localStorage.setItem("fanySession","1");funguaApp();}
-function ingia(){
-var n=document.getElementById("iNamba").value,p=document.getElementById("iPin").value;
-var u=JSON.parse(localStorage.getItem("fanyMtumiaji")||"null");
-if(!u)return sema("Hujajisajili, jisajili kwanza");
-if(u.namba!=n||u.pin!=p)return sema("Namba au PIN si sahihi");
-mtumiaji=u;localStorage.setItem("fanySession","1");funguaApp();}
-function toka(){localStorage.removeItem("fanySession");location.reload();}
-function funguaApp(){
-document.getElementById("auth").style.display="none";
-document.getElementById("app").style.display="block";
-document.getElementById("karibu").innerText="Karibu "+mtumiaji.jina;
-var g="";
-for(var i=0;i<H.length;i++)g+="<button class='faili' onclick='chagua("+i+")'><span>"+H[i][1]+"</span>"+H[i][0]+"</button>";
-document.getElementById("grid").innerHTML=g;onyesha();sema("Umeingia, hutoulizwa tena");}
-function onyesha(){
-document.getElementById("salio").innerText="TSh "+salio.toLocaleString();
-document.getElementById("akiba").innerText="TSh "+akiba.toLocaleString();}
-function bei(s){var b=s.value.split(" - ")[1];if(b)document.getElementById("kiasi").value=b}
-function chagua(i){huduma=H[i][0];
-document.getElementById("jinaHuduma").innerText=H[i][1]+" "+huduma;
-var v="";
-for(var j=2;j<H[i].length;j++){var f=H[i][j];
-if(f.indexOf(":")>0){var p=f.split(":");v+="<label>"+p[0]+"</label><select onchange='bei(this)'>";
-var c=p[1].split("/");for(var k=0;k<c.length;k++)v+="<option>"+c[k]+"</option>";v+="</select>";}
-else v+="<input placeholder='"+f+"'>";}
-v+="<input id='kiasi' type='number' placeholder='Kiasi'>";
-document.getElementById("vip").innerHTML=v;
-var s=document.querySelectorAll("#vip select");for(var j=0;j<s.length;j++)bei(s[j]);
-document.getElementById("sehemu").style.display="block";
-document.getElementById("grid").style.display="none";sema("Umechagua: "+huduma);}
-function funga(){document.getElementById("sehemu").style.display="none";document.getElementById("grid").style.display="grid";}
-function lipa(){var k=Number(document.getElementById("kiasi").value);
-if(k<=0)return sema("Andika kiasi kwanza");
-if(huduma=="Weka pesa"||huduma=="Mkopo"){salio+=k;onyesha();sema(huduma+": TSh "+k.toLocaleString()+" imeingia");return funga();}
-if(k>salio)return sema("Salio halitoshi, weka pesa kwanza");
-salio-=k;if(huduma=="Akiba")akiba+=k;onyesha();sema(huduma+" imekamilika: TSh "+k.toLocaleString());funga();}
-var u=JSON.parse(localStorage.getItem("fanyMtumiaji")||"null");
-if(u&&localStorage.getItem("fanySession")){mtumiaji=u;funguaApp();}
-</script></body></html>
+var H=[["Weka pesa","💰","Kupitia:"+M+"/Wakala/Benki"],
+["Toa pesa","💸","Kupitia:Wakala/ATM"],["Tuma pesa","📤","Kwenda:"+M+"/FANY TZ","Namba ya mpokeaji"],
+["Lipa bili","🧾","Bili:Serikali/Maji/Umeme LUKU/DStv/Azam","Namba ya bili"],
+["Bando","📶","Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi:1GB siku - 1000/5GB wiki - 7000/10GB mwezi - 15000"],
+["WiFi","🌐
