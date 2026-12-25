@@ -15,34 +15,47 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;backgrou
 .f span{display:block;font-size:28px}
 </style></head><body>
 <button id="setBtn" onclick="settings.style.display=settings.style.display=='block'?'none':'block'">⚙️</button>
-<h1>FANY TZ</h1><div id="msg">Jisajili mara moja tu</div>
+<h1>FANY TZ</h1><div id="msg"></div>
 <div id="settings" class="c"><h3>⚙️ Settings</h3>
-<label>Rangi ya kioo inayong'aa</label>
+<label id="rangiL"></label>
 <select onchange="rangi(this.value)">
-<option value="#1e3a8a">Bluu</option><option value="#14532d">Kijani</option>
-<option value="#7f1d1d">Nyekundu</option><option value="#713f12">Dhahabu</option>
-<option value="#581c87">Zambarau</option><option value="#0f766e">Turquoise</option></select>
-<label>Lugha</label><select onchange="sema(this.value=='English'?'Welcome to FANY TZ':'Karibu FANY TZ')">
-<option>Kiswahili</option><option>English</option></select>
-<button onclick="fichwa=!fichwa;onyesha()">👁️ Ficha/Onyesha salio</button>
-<button class="red" onclick="hist=[];localStorage.fanyHist='[]';onyesha()">🗑️ Futa historia</button>
-<button onclick="settings.style.display='none'">Funga</button></div>
-<div id="auth" class="c"><input id="jina" placeholder="Jina kamili">
-<input placeholder="Namba ya simu"><input id="pin" type="password" placeholder="PIN">
-<button onclick="ingia()">Jisajili / Ingia</button></div>
+<option value="#1e3a8a">Blue / Bluu</option><option value="#14532d">Green / Kijani</option>
+<option value="#7f1d1d">Red / Nyekundu</option><option value="#713f12">Gold / Dhahabu</option>
+<option value="#581c87">Purple / Zambarau</option></select>
+<label>Language / Lugha</label>
+<select id="lughaSel" onchange="lugha(this.value)">
+<option value="sw">Kiswahili</option><option value="en">English</option></select>
+<button id="fichaBtn" onclick="fichwa=!fichwa;onyesha()"></button>
+<button class="red" id="futaBtn" onclick="hist=[];localStorage.fanyHist='[]';onyesha()"></button>
+<button id="fungaSet" onclick="settings.style.display='none'"></button></div>
+<div id="auth" class="c"><input id="jina">
+<input id="simu"><input id="pin" type="password" placeholder="PIN">
+<button id="ingiaBtn" onclick="ingia()"></button></div>
 <div id="app"><div class="c" style="text-align:center"><p id="karibu"></p>
 <p id="akaunti"></p><b id="salio" style="font-size:30px"></b>
-<p>Akiba: <span id="akiba"></span></p></div>
-<input id="tafuta" placeholder="🔍 Tafuta huduma, mfano bando" oninput="tafutaHuduma(this.value)">
-<div class="c"><h3>🧾 Historia</h3><div id="historia"></div></div>
+<p><span id="akibaL"></span>: <span id="akiba"></span></p></div>
+<input id="tafuta" oninput="tafutaHuduma(this.value)">
+<div class="c"><h3 id="histTitle"></h3><div id="historia"></div></div>
 <div id="makundi"></div>
 <div class="c" id="sehemu"><h3 id="jh"></h3><div id="vip"></div>
-<button onclick="lipa()">Thibitisha</button>
-<button class="red" onclick="funga()">Rudi Nyuma</button></div>
-<button class="red" onclick="localStorage.removeItem('fanyJina');location.reload()">Toka</button></div>
+<button id="thibitishaBtn" onclick="lipa()"></button>
+<button class="red" id="rudiBtn" onclick="funga()"></button></div>
+<button class="red" id="tokaBtn" onclick="localStorage.removeItem('fanyJina');location.reload()"></button></div>
 <script>
 var salio=+localStorage.fanySalio||0,akiba=+localStorage.fanyAkiba||0,huduma="",fichwa=false;
-var hist=JSON.parse(localStorage.fanyHist||"[]");
+var hist=JSON.parse(localStorage.fanyHist||"[]"),L=localStorage.fanyLugha||"sw";
+var T={sw:{msg:"Jisajili mara moja tu",rangi:"Rangi ya kioo",ficha:"👁️ Ficha/Onyesha salio",
+futa:"🗑️ Futa historia",funga:"Funga",jina:"Jina kamili",simu:"Namba ya simu",
+ingia:"Jisajili / Ingia",karibu:"Karibu ",akaunti:"Akaunti: ",akiba:"Akiba",
+tafuta:"🔍 Tafuta huduma, mfano bando",hist:"🧾 Historia",hakuna:"Hakuna muamala",
+thib:"Thibitisha",rudi:"Rudi Nyuma",toka:"Toka",kiasi:"Kiasi",pin:"Andika PIN",
+pinBad:"PIN si sahihi",salioBad:"Salio halitoshi",imekamilika:" imekamilika",risiti:"🧾 Risiti "},
+en:{msg:"Register only once",rangi:"Glass color",ficha:"👁️ Hide/Show balance",
+futa:"🗑️ Clear history",funga:"Close",jina:"Full name",simu:"Phone number",
+ingia:"Register / Login",karibu:"Welcome ",akaunti:"Account: ",akiba:"Savings",
+tafuta:"🔍 Search service, e.g. bundle",hist:"🧾 History",hakuna:"No transactions",
+thib:"Confirm",rudi:"Go Back",toka:"Logout",kiasi:"Amount",pin:"Enter PIN",
+pinBad:"Wrong PIN",salioBad:"Insufficient balance",imekamilika:" completed",risiti:"🧾 Receipt "}};
 var M="Vodacom/Tigo/Airtel/Halotel";
 var H=[["Weka pesa","💰","Kupitia:"+M+"/Wakala"],["Toa pesa","💸","Kupitia:Wakala/ATM"],
 ["Tuma pesa","📤","Kwenda:"+M,"Mpokeaji"],["Lipa bili","🧾","Bili:Serikali/Maji/Umeme/DStv","Namba ya bili"],
@@ -58,46 +71,60 @@ var H=[["Weka pesa","💰","Kupitia:"+M+"/Wakala"],["Toa pesa","💸","Kupitia:W
 ["Nje ya nchi","✈️","Nchi:Kenya/Uganda/Rwanda"],["Kuwekeza","📈","Aina:Hisa/Biashara/Kilimo"],
 ["Kodi nyumba","🏠","Mwezi:Januari/Februari/Machi"],["Afya","🏥","Huduma:Kipimo - 5000/Dawa - 10000"],
 ["Mshahara","💼","Lipa:Wafanyakazi/Mmoja"],["Elimu","💻","Kozi:Kompyuta - 20000/Kiingereza - 15000"]];
-var C=[["💵 Kifedha","#14532d",[0,1,2,6,15,20,10,12,23]],
-["🧾 Malipo na Bili","#7f1d1d",[3,17,21,18,14,13,9,7,11,22,24]],
-["📶 Mawasiliano","#1e3a8a",[4,5]],["🚌 Usafiri","#713f12",[8,16,19]]];
+var E=["Deposit","Withdraw","Send money","Pay bill","Bundle","WiFi","Loan","Food","Transport",
+"Shop","Exchange","Gift","Pay debt","QR","Insurance","Savings","Ticket","School fees",
+"Contributions","International","Invest","House rent","Health","Salary","Education"];
+var C=[["💵 Kifedha","💵 Finance","#14532d",[0,1,2,6,15,20,10,12,23]],
+["🧾 Malipo na Bili","🧾 Payments and Bills","#7f1d1d",[3,17,21,18,14,13,9,7,11,22,24]],
+["📶 Mawasiliano","📶 Communication","#1e3a8a",[4,5]],
+["🚌 Usafiri","🚌 Transport","#713f12",[8,16,19]]];
 function sema(t){msg.innerText=t}
+function jinaHuduma(i){return L=="en"?E[i]:H[i][0]}
 function rangi(c){document.body.style.background="linear-gradient(135deg,#000,"+c+")";localStorage.fanyRangi=c}
+function lugha(x){L=x;localStorage.fanyLugha=x;wekaLugha();
+if(localStorage.fanyJina&&app.style.display=="block")fungua(localStorage.fanyJina);}
+function wekaLugha(){var t=T[L];lughaSel.value=L;rangiL.innerText=t.rangi;
+fichaBtn.innerText=t.ficha;futaBtn.innerText=t.futa;fungaSet.innerText=t.funga;
+jina.placeholder=t.jina;simu.placeholder=t.simu;ingiaBtn.innerText=t.ingia;
+akibaL.innerText=t.akiba;tafuta.placeholder=t.tafuta;histTitle.innerText=t.hist;
+thibitishaBtn.innerText=t.thib;rudiBtn.innerText=t.rudi;tokaBtn.innerText=t.toka;
+if(app.style.display!="block")sema(t.msg);onyesha();}
 function tafutaHuduma(q){q=q.toLowerCase();var b=document.querySelectorAll(".f");
 for(var i=0;i<b.length;i++)b[i].style.display=b[i].innerText.toLowerCase().indexOf(q)>-1?"block":"none";}
 function onyesha(){localStorage.fanySalio=salio;localStorage.fanyAkiba=akiba;
 salioEl.innerText=fichwa?"TSh ****":"TSh "+salio.toLocaleString();
 akibaEl.innerText="TSh "+akiba.toLocaleString();
-historia.innerHTML=hist.length?hist.slice(0,5).join("<br>"):"Hakuna muamala";}
+historia.innerHTML=hist.length?hist.slice(0,5).join("<br>"):T[L].hakuna;}
 var msg=document.getElementById("msg"),salioEl=document.getElementById("salio"),akibaEl=document.getElementById("akiba");
-function fungua(j){auth.style.display="none";app.style.display="block";karibu.innerText="Karibu "+j;
+function fungua(j){auth.style.display="none";app.style.display="block";
+karibu.innerText=T[L].karibu+j;
 if(!localStorage.fanyAkaunti)localStorage.fanyAkaunti="FTZ-"+Math.floor(100000+Math.random()*900000);
-akaunti.innerText="Akaunti: "+localStorage.fanyAkaunti;var g="";
-for(var a=0;a<C.length;a++){g+="<div class=kichwa style=background:"+C[a][1]+">"+C[a][0]+"</div><div class=g>";
-for(var b=0;b<C[a][2].length;b++){var i=C[a][2][b];
-g+="<button class=f onclick=chagua("+i+")><span>"+H[i][1]+"</span>"+H[i][0]+"</button>";}g+="</div>";}
-makundi.innerHTML=g;onyesha();sema("Umeingia");}
-function ingia(){if(!pin.value)return sema("Andika PIN");
-if(localStorage.fanyPin&&localStorage.fanyPin!=pin.value)return sema("PIN si sahihi");
+akaunti.innerText=T[L].akaunti+localStorage.fanyAkaunti;var g="";
+for(var a=0;a<C.length;a++){g+="<div class=kichwa style=background:"+C[a][2]+">"+(L=="en"?C[a][1]:C[a][0])+"</div><div class=g>";
+for(var b=0;b<C[a][3].length;b++){var i=C[a][3][b];
+g+="<button class=f onclick=chagua("+i+")><span>"+H[i][1]+"</span>"+jinaHuduma(i)+"</button>";}g+="</div>";}
+makundi.innerHTML=g;onyesha();}
+function ingia(){if(!pin.value)return sema(T[L].pin);
+if(localStorage.fanyPin&&localStorage.fanyPin!=pin.value)return sema(T[L].pinBad);
 localStorage.fanyPin=pin.value;var j=jina.value||localStorage.fanyJina||"Mteja";
-localStorage.fanyJina=j;fungua(j);}
+localStorage.fanyJina=j;fungua(j);sema(T[L].karibu+j);}
 function bei(s){var b=s.value.split(" - ")[1];if(b)kiasi.value=b}
-function chagua(i){huduma=H[i][0];jh.innerText=H[i][1]+" "+huduma;var v="";
+function chagua(i){huduma=H[i][0];jh.innerText=H[i][1]+" "+jinaHuduma(i);var v="";
 for(var j=2;j<H[i].length;j++){var f=H[i][j];
 if(f.indexOf(":")>0){var p=f.split(":");v+="<label>"+p[0]+"</label><select onchange=bei(this)>";
 var c=p[1].split("/");for(var k=0;k<c.length;k++)v+="<option>"+c[k]+"</option>";v+="</select>";}
 else v+="<input placeholder='"+f+"'>";}
-vip.innerHTML=v+"<input id=kiasi type=number placeholder=Kiasi>";
+vip.innerHTML=v+"<input id=kiasi type=number placeholder="+T[L].kiasi+">";
 var s=vip.querySelectorAll("select");for(var j=0;j<s.length;j++)bei(s[j]);
-sehemu.style.display="block";makundi.style.display="none";sema(huduma);}
+sehemu.style.display="block";makundi.style.display="none";sema(jinaHuduma(i));}
 function funga(){sehemu.style.display="none";makundi.style.display="block"}
-function lipa(){var k=+kiasi.value;if(k<=0)return sema("Andika kiasi");
+function lipa(){var k=+kiasi.value;if(k<=0)return sema(T[L].kiasi);
 if(huduma=="Weka pesa"||huduma=="Mkopo")salio+=k;
-else{if(k>salio)return sema("Salio halitoshi");salio-=k;if(huduma=="Akiba")akiba+=k;}
-var risiti="TXN"+Math.floor(10000000+Math.random()*90000000);
-hist.unshift(risiti+" "+huduma+": TSh "+k.toLocaleString());
+else{if(k>salio)return sema(T[L].salioBad);salio-=k;if(huduma=="Akiba")akiba+=k;}
+var r="TXN"+Math.floor(10000000+Math.random()*90000000);
+hist.unshift(r+" "+huduma+": TSh "+k.toLocaleString());
 localStorage.fanyHist=JSON.stringify(hist);onyesha();
-sema("🧾 Risiti "+risiti+": "+huduma+" TSh "+k.toLocaleString()+" imekamilika");funga();}
+sema(T[L].risiti+r+": "+huduma+" TSh "+k.toLocaleString()+T[L].imekamilika);funga();}
 if(localStorage.fanyRangi)rangi(localStorage.fanyRangi);
-if(localStorage.fanyJina)sema("Andika PIN yako kuingia");
+wekaLugha();
 </script></body></html>
