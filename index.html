@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FANY TZ</title><style>
 body{font-family:Arial;background:#000;color:#fff;padding:16px;margin:0}
-h1{color:#3b82f6;text-align:center}
+h1{color:#3b82f6;text-align:center}h3{color:#60a5fa;margin:18px 0 8px}
 .c{background:#111827;border:2px solid #2563eb;border-radius:16px;padding:16px;margin:12px 0}
 input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #2563eb;border-radius:10px;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
 button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold;font-size:16px}
@@ -20,7 +20,7 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;backgrou
 <div id="app">
 <div class="c" style="text-align:center;background:#1e3a8a"><p id="karibu"></p>
 <b id="salio" style="font-size:30px">TSh 0</b><p>Akiba: <span id="akiba">TSh 0</span></p></div>
-<div class="g" id="grid"></div>
+<div id="makundi"></div>
 <div class="c" id="sehemu"><h3 id="jh"></h3><div id="vip"></div>
 <button onclick="lipa()">Thibitisha</button>
 <button class="red" onclick="funga()">Rudi Nyuma</button></div>
@@ -32,4 +32,52 @@ var H=[["Weka pesa","💰","Kupitia:"+M+"/Wakala/Benki"],
 ["Toa pesa","💸","Kupitia:Wakala/ATM"],["Tuma pesa","📤","Kwenda:"+M+"/FANY TZ","Namba ya mpokeaji"],
 ["Lipa bili","🧾","Bili:Serikali/Maji/Umeme LUKU/DStv/Azam","Namba ya bili"],
 ["Bando","📶","Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi:1GB siku - 1000/5GB wiki - 7000/10GB mwezi - 15000"],
-["WiFi","🌐
+["WiFi","🌐","Aina:Nyumbani/Ofisini/MiFi/Fiber","Kifurushi:Mwezi - 30000/Miezi 3 - 85000/Mwaka - 300000"],
+["Mkopo","🏧","Mkopo:Mdogo - 50000/Kati - 200000/Mkubwa - 1000000"],
+["Chakula","🍔","Chakula:Wali - 6000/Chips - 5000/Pilau - 8000"],
+["Usafiri","🛵","Aina:Bodaboda - 2000/Bajaji - 3000/Teksi - 10000","Kutoka","Kwenda"],
+["Duka","🛒","Bidhaa:Sukari - 3500/Mchele - 3000/Unga - 2000"],
+["Badili fedha","💱","Kwenda:Dola/Kenya/Uganda/Euro"],
+["Zawadi","🎁","Zawadi:Maua - 15000/Keki - 25000","Mpokeaji"],
+["Lipa deni","📝","Deni:Duka/Mtu/Mkopo/Kodi","Unayemlipa"],
+["QR","📷","Jina la duka"],["Bima","🛡️","Bima:Ndogo - 5000/Kubwa - 20000"],
+["Akiba","🏦","Lengo:Biashara/Shule/Nyumba"],["Tiketi","🎟️","Safari:Mbeya-Dar - 15000/Mbeya-Mwanza - 25000"],
+["Ada shule","🎓","Ngazi:Msingi/Sekondari/Chuo","Shule"],
+["Michango","🤝","Aina:Harusi/Msiba/Kanisa/Msikiti"],
+["Nje ya nchi","✈️","Nchi:Kenya/Uganda/Rwanda/Zambia"],
+["Kuwekeza","📈","Aina:Hisa/Biashara/Kilimo"],["Kodi nyumba","🏠","Mwezi:Januari/Februari/Machi/Aprili"]];
+var C=[["💵 Huduma za Kifedha",[0,1,2,6,15,20,10,12]],
+["🧾 Malipo, Bili na Serikali",[3,17,21,18,14,13,9,7,11]],
+["📶 Mawasiliano",[4,5]],
+["🚌 Usafiri",[8,16,19]]];
+function sema(t){msg.innerText=t}
+function onyesha(){salioEl.innerText="TSh "+salio.toLocaleString();akibaEl.innerText="TSh "+akiba.toLocaleString()}
+var msg=document.getElementById("msg"),salioEl=document.getElementById("salio"),akibaEl=document.getElementById("akiba");
+function fungua(j){
+auth.style.display="none";app.style.display="block";karibu.innerText="Karibu "+j;
+var g="";
+for(var a=0;a<C.length;a++){g+="<h3>"+C[a][0]+"</h3><div class=g>";
+for(var b=0;b<C[a][1].length;b++){var i=C[a][1][b];
+g+="<button class=f onclick=chagua("+i+")><span>"+H[i][1]+"</span>"+H[i][0]+"</button>";}
+g+="</div>";}
+makundi.innerHTML=g;onyesha();sema("Umeingia, hutoulizwa tena");}
+function ingia(){
+var j=document.getElementById("jina").value||"Mteja";
+localStorage.setItem("fanyJina",j);fungua(j);}
+function toka(){localStorage.removeItem("fanyJina");location.reload()}
+function bei(s){var b=s.value.split(" - ")[1];if(b)kiasi.value=b}
+function chagua(i){huduma=H[i][0];jh.innerText=H[i][1]+" "+huduma;var v="";
+for(var j=2;j<H[i].length;j++){var f=H[i][j];
+if(f.indexOf(":")>0){var p=f.split(":");v+="<label>"+p[0]+"</label><select onchange=bei(this)>";
+var c=p[1].split("/");for(var k=0;k<c.length;k++)v+="<option>"+c[k]+"</option>";v+="</select>";}
+else v+="<input placeholder='"+f+"'>";}
+vip.innerHTML=v+"<input id=kiasi type=number placeholder=Kiasi>";
+var s=vip.querySelectorAll("select");for(var j=0;j<s.length;j++)bei(s[j]);
+sehemu.style.display="block";makundi.style.display="none";sema("Umechagua: "+huduma);}
+function funga(){sehemu.style.display="none";makundi.style.display="block"}
+function lipa(){var k=Number(kiasi.value);if(k<=0)return sema("Andika kiasi");
+if(huduma=="Weka pesa"||huduma=="Mkopo"){salio+=k;onyesha();sema("TSh "+k.toLocaleString()+" imeingia");return funga();}
+if(k>salio)return sema("Salio halitoshi");salio-=k;if(huduma=="Akiba")akiba+=k;
+onyesha();sema(huduma+" imekamilika");funga();}
+var j=localStorage.getItem("fanyJina");if(j)fungua(j);
+</script></body></html>
