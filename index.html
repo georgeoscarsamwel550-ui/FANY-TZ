@@ -41,14 +41,14 @@ var hudumaZote={
 "Weka pesa":["💰","Weka pesa kwenye akaunti yako ya FANY TZ kupitia:"+mitandao+"/Wakala FANY TZ/Benki"],
 "Tuma pesa":["📤","Tuma kwenda:"+mitandao+"/FANY TZ","Namba ya mpokeaji"],
 "Lipa bili":["🧾","Aina ya bili:Bili ya Serikali/Bili ya Maji/Bili ya Umeme LUKU/DStv/Azam TV/StarTimes","Namba ya bili / control number"],
-"Bando":["📶","Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi:1GB/2GB/5GB/10GB","Namba ya kuweka bando"],
+"Bando":["📶","Mtandao:Vodacom/Tigo/Airtel/Halotel","Kifurushi cha bando:500MB kwa siku - 500/1GB kwa siku - 1000/2GB kwa wiki - 3500/5GB kwa wiki - 7000/10GB kwa mwezi - 15000/20GB kwa mwezi - 25000","Namba ya kuweka bando"],
 "QR":["📷","Jina la duka"],
-"Bima":["🛡️","Aina ya bima:Bima Ndogo/Bima ya Kati/Bima Kubwa","Jina la mgonjwa"],
+"Bima":["🛡️","Aina ya bima:Bima Ndogo - 5000/Bima ya Kati - 10000/Bima Kubwa - 20000","Jina la mgonjwa"],
 "Akiba":["🏦","Lengo:Biashara/Shule/Nyumba/Dharura"],
-"Tiketi":["🎟️","Usafiri:Basi/Ndege/Treni","Safari:Mbeya-Dar/Mbeya-Mwanza/Mbeya-Arusha/Dar-Mwanza","Tarehe ya safari"],
+"Tiketi":["🎟️","Usafiri:Basi/Ndege/Treni","Safari:Mbeya-Dar - 15000/Mbeya-Mwanza - 25000/Mbeya-Arusha - 30000/Dar-Mwanza - 35000","Tarehe ya safari"],
 "Ada shule":["🎓","Ngazi:Shule ya Msingi/Sekondari/Chuo","Jina la shule","Jina la mwanafunzi"],
 "Michango":["🤝","Aina:Harusi/Msiba/Kanisa/Msikiti","Jina la mpokeaji"],
-"WiFi":["🌐","Mtoa huduma:Vodacom/Tigo/Airtel/Halotel","Namba ya akaunti"],
+"WiFi":["🌐","Aina ya WiFi:WiFi ya Nyumbani/WiFi ya Ofisini/Portable MiFi/Fiber Internet","Kasi:10 Mbps/20 Mbps/50 Mbps/100 Mbps","Kifurushi cha WiFi:Mwezi 1 - 30000/Miezi 3 - 85000/Miezi 6 - 160000/Mwaka 1 - 300000","Namba ya akaunti ya WiFi"],
 "Nje ya nchi":["✈️","Nchi:Kenya/Uganda/Rwanda/Zambia/Burundi","Namba ya mpokeaji"],
 "Kuwekeza":["📈","Aina:Hisa/Biashara/Kilimo"],
 "Kodi nyumba":["🏠","Mwezi:Januari/Februari/Machi/Aprili/Mei/Juni/Julai/Agosti/Septemba/Oktoba/Novemba/Desemba","Jina la mwenye nyumba"]};
@@ -66,6 +66,9 @@ function ingia(){
   g+="<button class='faili' onclick=\"chagua('"+h+"')\"><span>"+hudumaZote[h][0]+"</span>"+h+"</button>";
  document.getElementById("grid").innerHTML=g;
  onyesha();sema("Umeingia kwa mafanikio, "+jina);}
+function wekaBei(s){
+ var bei=s.value.split(" - ")[1];
+ if(bei)document.getElementById("kiasi").value=bei;}
 function chagua(h){huduma=h;
  document.getElementById("hudumaJina").innerText=hudumaZote[h][0]+" "+h;
  var v="";
@@ -73,7 +76,7 @@ function chagua(h){huduma=h;
   var f=hudumaZote[h][i];
   if(f.indexOf(":")>0){
    var sehemu=f.split(":");
-   v+="<label>"+sehemu[0]+"</label><select>";
+   v+="<label>"+sehemu[0]+"</label><select onchange='wekaBei(this)'>";
    var chaguo=sehemu[1].split("/");
    for(var j=0;j<chaguo.length;j++)v+="<option>"+chaguo[j]+"</option>";
    v+="</select>";
@@ -81,6 +84,8 @@ function chagua(h){huduma=h;
  }
  v+="<input id='kiasi' type='number' placeholder='Kiasi'>";
  document.getElementById("vipengele").innerHTML=v;
+ var selects=document.querySelectorAll("#vipengele select");
+ for(var i=0;i<selects.length;i++)wekaBei(selects[i]);
  document.getElementById("sehemu").style.display="block";
  document.getElementById("grid").style.display="none";
  sema("Umechagua: "+h);}
