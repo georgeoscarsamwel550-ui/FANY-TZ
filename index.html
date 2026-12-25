@@ -14,7 +14,7 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 .faili{background:#111827;border:2px solid #2563eb;padding:14px 4px;font-size:13px}
 .faili span{display:block;font-size:30px;margin-bottom:6px}
 </style></head><body><h1>FANY TZ</h1>
-<div id="msg">Jisajili kwanza, kisha ingia</div>
+<div id="msg">Jisajili mara moja tu</div>
 <div id="auth" class="card">
 <div class="tab">
 <button onclick="onyeshaAuth(1)">Jisajili</button>
@@ -24,7 +24,7 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 <input id="sNamba" placeholder="Namba ya simu">
 <input id="sPin" type="password" placeholder="Tengeneza PIN">
 <input id="sPin2" type="password" placeholder="Rudia PIN">
-<button onclick="sajili()">Jisajili</button></div>
+<button onclick="sajili()">Jisajili na Ingia</button></div>
 <div id="ingiaBox">
 <input id="iNamba" placeholder="Namba ya simu">
 <input id="iPin" type="password" placeholder="PIN yako">
@@ -37,7 +37,7 @@ button{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-rad
 <div class="card" id="sehemu"><h3 id="jinaHuduma"></h3><div id="vip"></div>
 <button onclick="lipa()">Thibitisha</button>
 <button class="toka" onclick="funga()">Rudi Nyuma</button></div>
-<button class="toka" onclick="location.reload()">Toka</button></div>
+<button class="toka" onclick="toka()">Toka</button></div>
 <script>
 var salio=0,akiba=0,huduma="",mtumiaji=null;
 var M="Vodacom M-Pesa/Tigo Pesa/Airtel Money/Halotel HaloPesa";
@@ -62,3 +62,56 @@ var H=[
 ["Ada shule","🎓","Ngazi:Msingi/Sekondari/Chuo","Jina la shule"],
 ["Michango","🤝","Aina:Harusi/Msiba/Kanisa/Msikiti","Mpokeaji"],
 ["Nje ya nchi","✈️","Nchi:Kenya/Uganda/Rwanda/Zambia","Namba ya mpokeaji"],
+["Kuwekeza","📈","Aina:Hisa/Biashara/Kilimo"],
+["Kodi nyumba","🏠","Mwezi:Januari/Februari/Machi/Aprili/Mei/Juni","Mwenye nyumba"]];
+function sema(t){document.getElementById("msg").innerText=t}
+function onyeshaAuth(n){
+document.getElementById("sajiliBox").style.display=n==1?"block":"none";
+document.getElementById("ingiaBox").style.display=n==2?"block":"none";}
+function sajili(){
+var j=document.getElementById("sJina").value,n=document.getElementById("sNamba").value,
+p=document.getElementById("sPin").value,p2=document.getElementById("sPin2").value;
+if(!j||!n||!p)return sema("Jaza sehemu zote");
+if(p!=p2)return sema("PIN hazifanani, rudia tena");
+mtumiaji={jina:j,namba:n,pin:p};
+localStorage.setItem("fanyMtumiaji",JSON.stringify(mtumiaji));
+localStorage.setItem("fanySession","1");funguaApp();}
+function ingia(){
+var n=document.getElementById("iNamba").value,p=document.getElementById("iPin").value;
+var u=JSON.parse(localStorage.getItem("fanyMtumiaji")||"null");
+if(!u)return sema("Hujajisajili, jisajili kwanza");
+if(u.namba!=n||u.pin!=p)return sema("Namba au PIN si sahihi");
+mtumiaji=u;localStorage.setItem("fanySession","1");funguaApp();}
+function toka(){localStorage.removeItem("fanySession");location.reload();}
+function funguaApp(){
+document.getElementById("auth").style.display="none";
+document.getElementById("app").style.display="block";
+document.getElementById("karibu").innerText="Karibu "+mtumiaji.jina;
+var g="";
+for(var i=0;i<H.length;i++)g+="<button class='faili' onclick='chagua("+i+")'><span>"+H[i][1]+"</span>"+H[i][0]+"</button>";
+document.getElementById("grid").innerHTML=g;onyesha();sema("Umeingia, hutoulizwa tena");}
+function onyesha(){
+document.getElementById("salio").innerText="TSh "+salio.toLocaleString();
+document.getElementById("akiba").innerText="TSh "+akiba.toLocaleString();}
+function bei(s){var b=s.value.split(" - ")[1];if(b)document.getElementById("kiasi").value=b}
+function chagua(i){huduma=H[i][0];
+document.getElementById("jinaHuduma").innerText=H[i][1]+" "+huduma;
+var v="";
+for(var j=2;j<H[i].length;j++){var f=H[i][j];
+if(f.indexOf(":")>0){var p=f.split(":");v+="<label>"+p[0]+"</label><select onchange='bei(this)'>";
+var c=p[1].split("/");for(var k=0;k<c.length;k++)v+="<option>"+c[k]+"</option>";v+="</select>";}
+else v+="<input placeholder='"+f+"'>";}
+v+="<input id='kiasi' type='number' placeholder='Kiasi'>";
+document.getElementById("vip").innerHTML=v;
+var s=document.querySelectorAll("#vip select");for(var j=0;j<s.length;j++)bei(s[j]);
+document.getElementById("sehemu").style.display="block";
+document.getElementById("grid").style.display="none";sema("Umechagua: "+huduma);}
+function funga(){document.getElementById("sehemu").style.display="none";document.getElementById("grid").style.display="grid";}
+function lipa(){var k=Number(document.getElementById("kiasi").value);
+if(k<=0)return sema("Andika kiasi kwanza");
+if(huduma=="Weka pesa"||huduma=="Mkopo"){salio+=k;onyesha();sema(huduma+": TSh "+k.toLocaleString()+" imeingia");return funga();}
+if(k>salio)return sema("Salio halitoshi, weka pesa kwanza");
+salio-=k;if(huduma=="Akiba")akiba+=k;onyesha();sema(huduma+" imekamilika: TSh "+k.toLocaleString());funga();}
+var u=JSON.parse(localStorage.getItem("fanyMtumiaji")||"null");
+if(u&&localStorage.getItem("fanySession")){mtumiaji=u;funguaApp();}
+</script></body></html>
