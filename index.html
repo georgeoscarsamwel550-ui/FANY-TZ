@@ -30,7 +30,8 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;backgrou
 <button id="fungaSet" onclick="settings.style.display='none'"></button></div>
 <div id="auth" class="c"><div id="juu"></div>
 <input id="jina"><input id="simu"><input id="pin" type="password" placeholder="PIN">
-<button id="ingiaBtn" onclick="ingia()"></button></div>
+<button id="ingiaBtn" onclick="ingia()"></button>
+<button class="red" onclick="sahau()">Sahau PIN / Anza upya</button></div>
 <div id="app"><div class="c" style="text-align:center"><div class="av" id="avatar"></div>
 <p id="karibu"></p><p id="akaunti"></p><b id="salio" style="font-size:30px"></b>
 <p><span id="akibaL"></span>: <span id="akiba"></span></p></div>
@@ -44,8 +45,8 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;backgrou
 <script>
 var salio=+localStorage.fanySalio||0,akiba=+localStorage.fanyAkiba||0,huduma="",fichwa=false;
 var hist=JSON.parse(localStorage.fanyHist||"[]"),L=localStorage.fanyLugha||"sw";
-var T={sw:"Andika namba na PIN|👁️ Ficha/Onyesha salio|🗑️ Futa historia|Funga|Jina kamili|Namba ya simu|Ingia|Karibu |Akaunti: |Akiba|🔍 Tafuta huduma|🧾 Historia|Hakuna muamala|Thibitisha|Rudi Nyuma|Toka|Kiasi|PIN au namba si sahihi|Salio halitoshi| imekamilika|🧾 Risiti ",
-en:"Enter number and PIN|👁️ Hide/Show balance|🗑️ Clear history|Close|Full name|Phone number|Login|Welcome |Account: |Savings|🔍 Search service|🧾 History|No transactions|Confirm|Go Back|Logout|Amount|Wrong PIN or number|Insufficient balance| completed|🧾 Receipt ",
+var T={sw:"Andika namba na PIN|👁️ Ficha/Onyesha salio|🗑️ Futa historia|Funga|Jina kamili|Namba ya simu|Ingia|Karibu |Akaunti: |Akiba|🔍 Tafuta huduma|🧾 Historia|Hakuna muamala|Thibitisha|Rudi Nyuma|Toka|Kiasi|PIN si sahihi|Salio halitoshi| imekamilika|🧾 Risiti ",
+en:"Enter number and PIN|👁️ Hide/Show balance|🗑️ Clear history|Close|Full name|Phone number|Login|Welcome |Account: |Savings|🔍 Search service|🧾 History|No transactions|Confirm|Go Back|Logout|Amount|Wrong PIN|Insufficient balance| completed|🧾 Receipt ",
 fr:"Numéro et PIN|👁️ Solde|🗑️ Effacer|Fermer|Nom|Téléphone|Connexion|Bienvenue |Compte: |Épargne|🔍 Rechercher|🧾 Historique|Aucune|Confirmer|Retour|Déconnexion|Montant|PIN incorrect|Solde insuffisant| terminé|🧾 Reçu ",
 ar:"الرقم و PIN|👁️ الرصيد|🗑️ حذف|إغلاق|الاسم|الهاتف|دخول|مرحبا |الحساب: |الادخار|🔍 بحث|🧾 السجل|لا معاملات|تأكيد|رجوع|خروج|المبلغ|PIN خطأ|رصيد غير كاف| اكتمل|🧾 إيصال ",
 zh:"号码和PIN|👁️ 余额|🗑️ 清除|关闭|全名|电话|登录|欢迎 |账户: |储蓄|🔍 搜索|🧾 历史|无交易|确认|返回|退出|金额|PIN错误|余额不足| 已完成|🧾 收据 "};
@@ -70,6 +71,7 @@ var C=[["💵 Kifedha","#14532d",[0,1,2,6,15,20,10,12,23]],
 ["🧾 Malipo","#7f1d1d",[3,17,21,18,14,13,9,7,11,22,24]],
 ["📶 Mawasiliano","#1e3a8a",[4,5]],["🚌 Usafiri","#713f12",[8,16,19]]];
 function sema(x){msg.innerText=x}
+function sahau(){localStorage.removeItem("fanyPin");localStorage.removeItem("fanySimu");sema("Sasa andika namba na PIN mpya, kisha Ingia");}
 function arifu(x){arifa.innerText="🔔 "+x;arifa.style.display="block";
 setTimeout(function(){arifa.style.display="none"},4000);}
 function jh2(i){return L=="sw"?H[i][0]:E[i]}
@@ -97,7 +99,7 @@ for(var b=0;b<C[a][2].length;b++){var i=C[a][2][b];
 g+="<button class=f onclick=chagua("+i+")><span>"+H[i][1]+"</span>"+jh2(i)+"</button>";}g+="</div>";}
 makundi.innerHTML=g;onyesha();}
 function ingia(){if(!simu.value||!pin.value)return sema(t(0));
-if(localStorage.fanyPin&&(localStorage.fanyPin!=pin.value||localStorage.fanySimu!=simu.value))return sema(t(17));
+if(localStorage.fanyPin&&localStorage.fanyPin!=pin.value)return sema(t(17));
 localStorage.fanyPin=pin.value;localStorage.fanySimu=simu.value;
 var j=jina.value||localStorage.fanyJina||"Mteja";localStorage.fanyJina=j;
 fungua(j);arifu(t(7)+j);}
